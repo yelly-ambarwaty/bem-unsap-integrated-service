@@ -1,0 +1,209 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Arsip Persuratan &amp; Ekspor CSV — Admin BEM UNSAP</title>
+  <meta name="description" content="Arsip permanen seluruh E-Surat Ormawa, salinan PDF tervalidasi, dan ekspor CSV terfilter untuk Admin BEM UNSAP." />
+  <link rel="stylesheet" href="../styles.css" />
+  <link rel="stylesheet" href="../css/dashboard.css" />
+  <link rel="stylesheet" href="../css/ormawa.css" />
+  <link rel="stylesheet" href="../css/admin.css" />
+</head>
+<body class="dash-body" data-base-path="../">
+  <a class="skip-link" href="#dash-main-content">Langsung ke arsip persuratan</a>
+
+  <div class="dash-shell" id="dash-shell">
+    <div class="dash-backdrop" id="dash-backdrop" aria-hidden="true"></div>
+
+    <!-- Sidebar Admin -->
+    <aside class="dash-sidebar" id="dash-sidebar" aria-label="Menu Admin BEM">
+      <a href="dashboard.html" class="dash-brand">
+        <img src="../assets/emblem-bem-unsap.svg" alt="Logo BEM UNSAP" width="38" height="38" class="dash-brand__logo" />
+        <span class="dash-brand__text">
+          <strong>Admin BEM</strong>
+          <small>BEM UNSAP</small>
+        </span>
+      </a>
+
+      <div class="dash-org-pill">
+        <span>Kabinet Aktif</span>
+        <strong data-cabinet-name>BEM UNSAP</strong>
+      </div>
+
+      <nav class="dash-nav">
+        <span class="dash-nav__section">Utama</span>
+        <a href="dashboard.html" class="dash-nav__link" data-dash-nav="dashboard">Dashboard</a>
+        <a href="surat-masuk.html" class="dash-nav__link" data-dash-nav="surat-masuk">Surat Masuk</a>
+        <a href="arsip-surat.html" class="dash-nav__link" data-dash-nav="arsip-surat">Arsip Persuratan</a>
+        <a href="akun-ormawa.html" class="dash-nav__link" data-dash-nav="akun-ormawa">Akun Ormawa</a>
+
+        <span class="dash-nav__section">Manajemen Konten</span>
+        <a href="profil-kabinet.html" class="dash-nav__link" data-dash-nav="profil-kabinet">Profil &amp; Kabinet</a>
+        <a href="berita.html" class="dash-nav__link" data-dash-nav="berita">Berita Kegiatan</a>
+        <a href="kalender-proker.html" class="dash-nav__link" data-dash-nav="kalender-proker">Kalender Proker</a>
+        <a href="template-ruangan.html" class="dash-nav__link" data-dash-nav="template-ruangan">Template Ruangan</a>
+
+        <span class="dash-nav__section">Pengaturan</span>
+        <a href="profil-akun.html" class="dash-nav__link" data-dash-nav="profil-akun">Profil Admin</a>
+        <a href="../index.html" class="dash-nav__link">Lihat Website</a>
+        <button type="button" class="dash-nav__link dash-nav__link--danger" data-admin-logout>
+          Keluar
+        </button>
+      </nav>
+
+      <div class="dash-sidebar__footer">
+        Panel Admin BEM · BEM UNSAP
+      </div>
+    </aside>
+
+    <!-- Main Area -->
+    <div class="dash-main">
+      <header class="dash-topbar">
+        <div class="dash-topbar__left">
+          <button
+            type="button"
+            class="dash-menu-btn"
+            id="dash-menu-btn"
+            aria-label="Buka atau tutup menu samping"
+            aria-expanded="true"
+            aria-controls="dash-sidebar"
+          >
+            &#9776;
+          </button>
+          <nav class="dash-breadcrumb" aria-label="Breadcrumb">
+            <ol>
+              <li><a href="dashboard.html">Dashboard Admin</a></li>
+              <li aria-current="page">Arsip Persuratan</li>
+            </ol>
+          </nav>
+        </div>
+
+        <div class="dash-topbar__right">
+          <div class="dash-user-chip">
+            <strong data-admin-name>-</strong>
+            <small data-admin-email>-</small>
+          </div>
+          <button type="button" class="btn btn--ghost-dark btn--sm" data-admin-logout>Keluar</button>
+        </div>
+      </header>
+
+      <main class="dash-content" id="dash-main-content">
+        <div class="dash-page-head">
+          <div>
+            <span class="eyebrow eyebrow--dark">Dokumentasi &amp; Pelaporan</span>
+            <h1>Arsip Persuratan E-Surat</h1>
+            <p>
+              Rekaman permanen seluruh pengajuan surat Ormawa dan dokumen PDF tervalidasi. Catatan arsip surat tidak dapat dihapus demi menjaga integritas jejak audit.
+            </p>
+          </div>
+          <div class="dash-page-head__actions">
+            <button type="button" class="btn btn--gold btn--sm" id="arc-export-csv-btn">
+              Ekspor CSV (Hasil Filter)
+            </button>
+          </div>
+        </div>
+
+        <div class="admin-callout admin-callout--info" role="note">
+          <strong>Integritas Arsip:</strong> Data surat dan histori peninjauan bersifat permanen (tanpa tombol hapus) dan tetap tersimpan meskipun akun Ormawa terkait dinonaktifkan. Ekspor CSV menggunakan UTF-8 BOM serta pengamanan karakter rumus spreadsheet tanpa menyertakan data kredensial.
+        </div>
+
+        <section class="dash-card" aria-label="Filter dan tabel arsip persuratan">
+          <div class="admin-filters-bar">
+            <div class="form-group">
+              <label for="arc-search">Cari Nomor / Perihal / Ormawa</label>
+              <input type="search" id="arc-search" placeholder="Cari arsip nomor atau perihal..." />
+            </div>
+
+            <div class="form-group">
+              <label for="arc-org">Organisasi</label>
+              <select id="arc-org">
+                <option value="Semua">Semua Organisasi</option>
+              </select>
+            </div>
+
+            <div class="form-group">
+              <label for="arc-category">Jenis Surat</label>
+              <select id="arc-category">
+                <option value="Semua">Semua Jenis</option>
+                <option value="Surat Undangan">Surat Undangan</option>
+                <option value="Surat Pemberitahuan">Surat Pemberitahuan</option>
+                <option value="Surat Peminjaman Barang/Inventaris BEM">Peminjaman Barang/Inventaris</option>
+              </select>
+            </div>
+
+            <div class="form-group">
+              <label for="arc-status">Status Arsip</label>
+              <select id="arc-status">
+                <option value="Semua">Semua Status</option>
+                <option value="Disetujui">Disetujui</option>
+                <option value="Dalam Peninjauan">Dalam Peninjauan</option>
+                <option value="Perlu Revisi">Perlu Revisi</option>
+                <option value="Terkirim">Terkirim</option>
+              </select>
+            </div>
+
+            <div class="form-group">
+              <label for="arc-period">Periode Bulan</label>
+              <select id="arc-period">
+                <option value="Semua">Semua Periode</option>
+              </select>
+            </div>
+
+            <div class="form-group">
+              <label for="arc-sort">Urutkan</label>
+              <select id="arc-sort">
+                <option value="desc">Terbaru</option>
+                <option value="asc">Terlama</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="results-bar">
+            <p class="results-count" id="arc-count" aria-live="polite"></p>
+            <button type="button" class="btn btn--ghost-dark btn--sm" id="arc-reset-btn">Setel Ulang Filter</button>
+          </div>
+
+          <div class="table-responsive">
+            <table class="data-table">
+              <thead>
+                <tr>
+                  <th scope="col">Nomor Surat</th>
+                  <th scope="col">Organisasi</th>
+                  <th scope="col">Jenis &amp; Perihal</th>
+                  <th scope="col">Tgl Pengajuan</th>
+                  <th scope="col">Tgl Disetujui</th>
+                  <th scope="col">Status</th>
+                  <th scope="col">Berkas &amp; Detail</th>
+                </tr>
+              </thead>
+              <tbody id="arc-table-body"></tbody>
+            </table>
+          </div>
+
+          <div class="mobile-cards-list" id="arc-mobile-list"></div>
+
+          <div class="empty-state" id="arc-empty" hidden>
+            <h3>Tidak Ada Catatan Arsip yang Sesuai</h3>
+            <p>Ubah kata kunci pencarian atau setel ulang filter arsip.</p>
+            <button type="button" class="btn btn--navy btn--sm" id="arc-empty-reset-btn">Tampilkan Semua Arsip</button>
+          </div>
+
+          <div class="pagination-bar" id="arc-pagination" hidden></div>
+        </section>
+      </main>
+    </div>
+  </div>
+
+  <div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
+
+  <script src="../js/demo-data.js"></script>
+  <script src="../js/ormawa-data.js"></script>
+  <script src="../js/pdf-tools.js"></script>
+  <script src="../js/navigation.js"></script>
+  <script src="../js/shared-data-service.js"></script>
+  <script src="../js/admin-service.js"></script>
+  <script src="../js/admin-layout.js"></script>
+  <script src="../js/admin-arsip.js"></script>
+</body>
+</html>

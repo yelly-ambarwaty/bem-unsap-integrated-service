@@ -1,0 +1,16 @@
+@import "tailwindcss";
+@import "./prototype/styles.css" layer(components);
+@import "./prototype/dashboard.css" layer(components);
+@import "./prototype/ormawa.css" layer(components);
+@import "./prototype/admin.css" layer(components);
+
+@source "../../views/**/*.blade.php";
+@source "../../js/**/*.js";
+
+[x-cloak] {
+    display: none !important;
+}
+
+[hidden]:not([hidden="until-found"]) {
+    display: none !important;
+}

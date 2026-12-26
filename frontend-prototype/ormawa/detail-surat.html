@@ -1,0 +1,237 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Detail &amp; Tracking E-Surat — Portal Ormawa BEM UNSAP</title>
+  <meta name="description" content="Detail surat, status persetujuan, riwayat versi, dan tampilan dokumen E-Surat Pengurus Ormawa BEM UNSAP." />
+  <link rel="stylesheet" href="../styles.css" />
+  <link rel="stylesheet" href="../css/dashboard.css" />
+  <link rel="stylesheet" href="../css/ormawa.css" />
+</head>
+<body class="dash-body" data-base-path="../">
+  <a class="skip-link" href="#dash-main-content">Langsung ke detail surat</a>
+
+  <div class="dash-shell" id="dash-shell">
+    <div class="dash-backdrop" id="dash-backdrop" aria-hidden="true"></div>
+
+    <aside class="dash-sidebar" id="dash-sidebar" aria-label="Menu Pengurus Ormawa">
+      <a href="dashboard.html" class="dash-brand">
+        <img src="../assets/emblem-bem-unsap.svg" alt="Logo BEM UNSAP" width="38" height="38" class="dash-brand__logo" />
+        <span class="dash-brand__text">
+          <strong>Portal Ormawa</strong>
+          <small>BEM UNSAP</small>
+        </span>
+      </a>
+
+      <div class="dash-org-pill">
+        <span>Organisasi Aktif</span>
+        <strong data-org-name>-</strong>
+      </div>
+
+      <nav class="dash-nav">
+        <span class="dash-nav__section">Menu Utama</span>
+        <a href="dashboard.html" class="dash-nav__link" data-dash-nav="dashboard">Dashboard</a>
+        <a href="pengajuan-surat.html" class="dash-nav__link" data-dash-nav="pengajuan">Ajukan E-Surat</a>
+        <a href="riwayat-surat.html" class="dash-nav__link" data-dash-nav="riwayat">Riwayat Surat</a>
+        <a href="../pages/template-ruangan.html" class="dash-nav__link" data-dash-nav="template">Template Ruangan</a>
+        <a href="profil-akun.html" class="dash-nav__link" data-dash-nav="profil">Profil Akun</a>
+
+        <span class="dash-nav__section">Navigasi Portal</span>
+        <a href="../index.html" class="dash-nav__link">Kembali ke Beranda</a>
+        <button type="button" class="dash-nav__link dash-nav__link--danger" data-ormawa-logout>Keluar</button>
+      </nav>
+
+      <div class="dash-sidebar__footer">Portal Ormawa · BEM UNSAP</div>
+    </aside>
+
+    <div class="dash-main">
+      <header class="dash-topbar">
+        <div class="dash-topbar__left">
+          <button
+            type="button"
+            class="dash-menu-btn"
+            id="dash-menu-btn"
+            aria-label="Buka atau tutup menu samping"
+            aria-expanded="true"
+            aria-controls="dash-sidebar"
+          >
+            &#9776;
+          </button>
+          <nav class="dash-breadcrumb" aria-label="Breadcrumb">
+            <ol>
+              <li><a href="dashboard.html">Dashboard</a></li>
+              <li><a href="riwayat-surat.html">Riwayat Surat</a></li>
+              <li aria-current="page" id="breadcrumb-surat">Detail Surat</li>
+            </ol>
+          </nav>
+        </div>
+
+        <div class="dash-topbar__right">
+          <div class="dash-user-chip">
+            <strong data-user-name>-</strong>
+            <small data-user-email>-</small>
+          </div>
+          <button type="button" class="btn btn--ghost-dark btn--sm" data-ormawa-logout>Keluar</button>
+        </div>
+      </header>
+
+      <main class="dash-content" id="dash-main-content">
+        <!-- Denied / Not Found Fallback -->
+        <section class="dash-card" id="detail-error-state" hidden>
+          <div class="empty-state">
+            <h1 id="detail-error-title">Surat Tidak Ditemukan</h1>
+            <p id="detail-error-msg">Data pengajuan tidak tersedia atau tidak dapat diakses.</p>
+            <a href="riwayat-surat.html" class="btn btn--navy btn--sm">Kembali ke Riwayat Surat</a>
+          </div>
+        </section>
+
+        <!-- Main Detail Container -->
+        <div id="detail-content-wrap" hidden>
+          <div class="dash-page-head">
+            <div>
+              <span class="eyebrow eyebrow--dark" id="detail-jenis-eyebrow">E-Surat Ormawa</span>
+              <h1 id="detail-perihal-title">-</h1>
+              <p id="detail-subtitle">Pantau status peninjauan, catatan revisi, serta riwayat versi dokumen surat Anda.</p>
+            </div>
+            <div class="dash-page-head__actions" id="detail-contextual-actions"></div>
+          </div>
+
+          <!-- Approval Tracking Bar -->
+          <section class="dash-card" style="margin-bottom: 1.25rem;" aria-labelledby="tracking-bar-title">
+            <div class="dash-card__head">
+              <div>
+                <h2 id="tracking-bar-title">Status &amp; Alur Persetujuan</h2>
+                <small id="last-sync-time" style="color: var(--ink-500);">Disinkronkan secara berkala</small>
+              </div>
+              <div class="table-actions">
+                <span id="detail-current-badge"></span>
+                <button type="button" class="btn btn--ghost-dark btn--sm" id="btn-refresh-tracking">
+                  Segarkan Status
+                </button>
+              </div>
+            </div>
+
+            <div class="tracking-flow" id="tracking-flow" aria-label="Diagram status persetujuan E-Surat"></div>
+
+            <p style="margin: 0; font-size: 0.8rem; color: var(--ink-500);">
+              Catatan: Tahap <em>Perlu Revisi</em> hanya muncul jika diminta oleh Admin BEM. Setelah revisi diunggah, surat kembali ke status <em>Terkirim</em> untuk ditinjau ulang.
+            </p>
+          </section>
+
+          <!-- Revision Callout (Visible ONLY when status is Perlu Revisi) -->
+          <section class="dash-card" id="detail-revision-callout" style="margin-bottom: 1.25rem; border-left: 4px solid #d97706; background: var(--warn-bg);" hidden>
+            <div class="dash-card__head" style="margin-bottom: 0.45rem;">
+              <h2>Catatan Revisi Terbaru dari Admin BEM</h2>
+              <a id="btn-go-revisi" href="#" class="btn btn--navy btn--sm">Unggah Dokumen Revisi</a>
+            </div>
+            <p id="detail-revision-note-text" style="margin: 0; font-size: 0.92rem; color: var(--ink-900);"></p>
+          </section>
+
+          <!-- Approved Document Card (Visible ONLY when status is Disetujui) -->
+          <section class="dash-card" id="detail-approved-box" style="margin-bottom: 1.25rem; border-left: 4px solid var(--success-ink); background: var(--success-bg);" hidden>
+            <div class="dash-card__head" style="margin-bottom: 0.5rem;">
+              <div>
+                <h2>Salinan PDF Tervalidasi Internal</h2>
+                <small id="approved-meta-text" style="color: var(--success-ink);"></small>
+              </div>
+              <div class="table-actions">
+                <button type="button" class="btn btn--ghost-dark btn--sm" id="btn-preview-approved">Lihat Salinan</button>
+                <a id="btn-download-approved" href="#" download class="btn btn--navy btn--sm">Unduh PDF Tervalidasi</a>
+              </div>
+            </div>
+            <p style="margin: 0; font-size: 0.83rem; color: var(--success-ink);">
+              Dokumen ini bertanda validasi internal (<strong>VALIDASI DEMONSTRASI — BUKAN DOKUMEN RESMI</strong>), bukan tanda tangan elektronik tersertifikasi.
+            </p>
+          </section>
+
+          <div class="detail-grid">
+            <!-- Left Column: Letter Info & Chronological Timeline -->
+            <div class="dash-stack">
+              <section class="dash-card" aria-labelledby="info-surat-title">
+                <div class="dash-card__head">
+                  <h2 id="info-surat-title">Informasi Surat</h2>
+                </div>
+                <dl class="info-kv-grid">
+                  <div class="info-kv">
+                    <dt>Nomor Surat</dt>
+                    <dd id="info-nomor">-</dd>
+                  </div>
+                  <div class="info-kv">
+                    <dt>Jenis Surat</dt>
+                    <dd id="info-jenis">-</dd>
+                  </div>
+                  <div class="info-kv">
+                    <dt>Organisasi Pengaju</dt>
+                    <dd id="info-ormawa">-</dd>
+                  </div>
+                  <div class="info-kv">
+                    <dt>Tanggal Pengajuan</dt>
+                    <dd id="info-tanggal">-</dd>
+                  </div>
+                  <div class="info-kv">
+                    <dt>Versi Dokumen Terkini</dt>
+                    <dd id="info-versi">-</dd>
+                  </div>
+                  <div class="info-kv">
+                    <dt>Status Terkini</dt>
+                    <dd id="info-status-text">-</dd>
+                  </div>
+                </dl>
+              </section>
+
+              <section class="dash-card" aria-labelledby="timeline-title">
+                <div class="dash-card__head">
+                  <h2 id="timeline-title">Riwayat Status &amp; Catatan (Timeline)</h2>
+                </div>
+                <ol class="timeline" id="detail-timeline"></ol>
+              </section>
+            </div>
+
+            <!-- Right Column: Document Versions & PDF Preview -->
+            <div class="dash-stack">
+              <section class="dash-card" aria-labelledby="versions-title">
+                <div class="dash-card__head">
+                  <h2 id="versions-title">Versi Dokumen Tersimpan</h2>
+                </div>
+                <p style="margin: 0 0 0.85rem; font-size: 0.83rem; color: var(--ink-500);">
+                  Dokumen awal dipertahankan terpisah dan tidak ditimpa saat pengajuan revisi.
+                </p>
+                <div class="version-list" id="version-list"></div>
+              </section>
+
+              <section class="dash-card" aria-labelledby="doc-preview-title">
+                <div class="dash-card__head">
+                  <h2 id="doc-preview-title">Tampilan Dokumen PDF</h2>
+                  <span class="badge badge--demo" id="preview-doc-label">-</span>
+                </div>
+
+                <div class="empty-state empty-state--compact" id="doc-unavailable-notice" hidden>
+                  <p id="doc-unavailable-text">
+                    Berkas unggahan lokal sementara tidak tersedia karena penyimpanan server belum aktif.
+                  </p>
+                </div>
+
+                <div class="pdf-preview-wrap" id="detail-pdf-wrap" hidden>
+                  <iframe id="detail-pdf-frame" class="pdf-embed" title="Tampilan dokumen PDF surat"></iframe>
+                </div>
+              </section>
+            </div>
+          </div>
+        </div>
+      </main>
+    </div>
+  </div>
+
+  <div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
+
+  <script src="../js/demo-data.js"></script>
+  <script src="../js/ormawa-data.js"></script>
+  <script src="../js/pdf-tools.js"></script>
+  <script src="../js/navigation.js"></script>
+  <script src="../js/shared-data-service.js"></script>
+  <script src="../js/ormawa-service.js"></script>
+  <script src="../js/ormawa-layout.js"></script>
+  <script src="../js/ormawa-detail.js"></script>
+</body>
+</html>

@@ -1,0 +1,250 @@
+<!DOCTYPE html>
+<html lang="id">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Dashboard Admin BEM — Portal Layanan Terpadu BEM UNSAP</title>
+  <meta name="description"
+    content="Dashboard ringkasan antrean E-Surat, akun Ormawa, konten publik, dan template ruangan untuk Admin BEM UNSAP." />
+  <link rel="stylesheet" href="../styles.css" />
+  <link rel="stylesheet" href="../css/dashboard.css" />
+  <link rel="stylesheet" href="../css/ormawa.css" />
+  <link rel="stylesheet" href="../css/admin.css" />
+</head>
+
+<body class="dash-body" data-base-path="../">
+  <a class="skip-link" href="#dash-main-content">Langsung ke konten dashboard admin</a>
+
+  <div class="dash-shell" id="dash-shell">
+    <div class="dash-backdrop" id="dash-backdrop" aria-hidden="true"></div>
+
+    <!-- Sidebar Admin -->
+    <aside class="dash-sidebar" id="dash-sidebar" aria-label="Menu Admin BEM">
+      <a href="dashboard.html" class="dash-brand">
+        <img src="../assets/emblem-bem-unsap.svg" alt="Logo BEM UNSAP" width="38" height="38"
+          class="dash-brand__logo" />
+        <span class="dash-brand__text">
+          <strong>Admin BEM</strong>
+          <small>BEM UNSAP</small>
+        </span>
+      </a>
+
+      <div class="dash-org-pill">
+        <span>Kabinet Aktif</span>
+        <strong data-cabinet-name>BEM UNSAP</strong>
+      </div>
+
+      <nav class="dash-nav">
+        <span class="dash-nav__section">Utama</span>
+        <a href="dashboard.html" class="dash-nav__link" data-dash-nav="dashboard">Dashboard</a>
+        <a href="surat-masuk.html" class="dash-nav__link" data-dash-nav="surat-masuk">Surat Masuk</a>
+        <a href="arsip-surat.html" class="dash-nav__link" data-dash-nav="arsip-surat">Arsip Persuratan</a>
+        <a href="akun-ormawa.html" class="dash-nav__link" data-dash-nav="akun-ormawa">Akun Ormawa</a>
+
+        <span class="dash-nav__section">Manajemen Konten</span>
+        <a href="profil-kabinet.html" class="dash-nav__link" data-dash-nav="profil-kabinet">Profil &amp; Kabinet</a>
+        <a href="berita.html" class="dash-nav__link" data-dash-nav="berita">Berita Kegiatan</a>
+        <a href="kalender-proker.html" class="dash-nav__link" data-dash-nav="kalender-proker">Kalender Proker</a>
+        <a href="template-ruangan.html" class="dash-nav__link" data-dash-nav="template-ruangan">Template Ruangan</a>
+
+        <span class="dash-nav__section">Pengaturan</span>
+        <a href="profil-akun.html" class="dash-nav__link" data-dash-nav="profil-akun">Profil Admin</a>
+        <a href="../index.html" class="dash-nav__link">Lihat Website</a>
+        <button type="button" class="dash-nav__link dash-nav__link--danger" data-admin-logout>
+          Keluar
+        </button>
+      </nav>
+
+      <div class="dash-sidebar__footer">
+        Panel Admin BEM · BEM UNSAP
+      </div>
+    </aside>
+
+    <!-- Main Area -->
+    <div class="dash-main">
+      <header class="dash-topbar">
+        <div class="dash-topbar__left">
+          <button type="button" class="dash-menu-btn" id="dash-menu-btn" aria-label="Buka atau tutup menu samping"
+            aria-expanded="true" aria-controls="dash-sidebar">
+            &#9776;
+          </button>
+          <nav class="dash-breadcrumb" aria-label="Breadcrumb">
+            <ol>
+              <li><a href="../index.html">Website Publik</a></li>
+              <li aria-current="page">Dashboard Admin BEM</li>
+            </ol>
+          </nav>
+        </div>
+
+        <div class="dash-topbar__right">
+          <div class="dash-user-chip">
+            <strong data-admin-name>-</strong>
+            <small data-admin-email>-</small>
+          </div>
+          <button type="button" class="btn btn--ghost-dark btn--sm" data-admin-logout>Keluar</button>
+        </div>
+      </header>
+
+      <main class="dash-content" id="dash-main-content">
+        <div class="dash-demo-notice" role="note">
+          <span><strong>Sistem Terintegrasi:</strong> Statistik surat, akun Ormawa, konten publik, dan template
+            bersumber dari data terpusat.</span>
+          <button type="button" class="demo-chip" data-reset-demo>Reset Data Awal</button>
+        </div>
+
+        <div class="dash-page-head">
+          <div>
+            <span class="eyebrow eyebrow--dark" data-admin-role>Admin BEM</span>
+            <h1>Dashboard Pengelolaan BEM UNSAP</h1>
+            <p>
+              Pantau surat masuk dari Organisasi Mahasiswa (Ormawa), lanjutkan peninjauan dokumen PDF, kelola akun
+              Ormawa, serta mutakhirkan informasi portal publik.
+            </p>
+          </div>
+          <div class="dash-page-head__actions">
+            <a href="surat-masuk.html" class="btn btn--navy">Buka Surat Masuk</a>
+          </div>
+        </div>
+
+        <!-- 7 Summary Cards -->
+        <section aria-label="Ringkasan statistik persuratan dan portal">
+          <div class="admin-stats-grid" id="admin-stats-grid">
+            <article class="stat-card">
+              <span class="stat-card__label">Total Surat</span>
+              <strong class="stat-card__value" id="admin-stat-total">0</strong>
+              <span class="stat-card__sub">Seluruh pengajuan Ormawa</span>
+            </article>
+            <article class="stat-card stat-card--gold">
+              <span class="stat-card__label">Terkirim</span>
+              <strong class="stat-card__value" id="admin-stat-terkirim">0</strong>
+              <span class="stat-card__sub">Menunggu peninjauan</span>
+            </article>
+            <article class="stat-card stat-card--info">
+              <span class="stat-card__label">Dalam Peninjauan</span>
+              <strong class="stat-card__value" id="admin-stat-peninjauan">0</strong>
+              <span class="stat-card__sub">Sedang diperiksa BEM</span>
+            </article>
+            <article class="stat-card stat-card--warn">
+              <span class="stat-card__label">Perlu Revisi</span>
+              <strong class="stat-card__value" id="admin-stat-revisi">0</strong>
+              <span class="stat-card__sub">Menunggu perbaikan Ormawa</span>
+            </article>
+            <article class="stat-card stat-card--success">
+              <span class="stat-card__label">Disetujui</span>
+              <strong class="stat-card__value" id="admin-stat-disetujui">0</strong>
+              <span class="stat-card__sub">Salinan tervalidasi terbit</span>
+            </article>
+            <article class="stat-card stat-card--teal">
+              <span class="stat-card__label">Akun Ormawa Aktif</span>
+              <strong class="stat-card__value" id="admin-stat-akun">0</strong>
+              <span class="stat-card__sub">Ormawa terdaftar aktif</span>
+            </article>
+            <article class="stat-card stat-card--accent-dark">
+              <span class="stat-card__label">Template Terbit</span>
+              <strong class="stat-card__value" id="admin-stat-template">0</strong>
+              <span class="stat-card__sub">Fakultas tampil di portal</span>
+            </article>
+          </div>
+        </section>
+
+        <div class="dash-grid-2">
+          <!-- Left Column: Recent Submissions -->
+          <section class="dash-card" aria-labelledby="admin-recent-title">
+            <div class="dash-card__head">
+              <h2 id="admin-recent-title">Pengajuan Surat Terbaru</h2>
+              <a href="surat-masuk.html" class="btn btn--ghost-dark btn--sm">Lihat Semua Antrean &rarr;</a>
+            </div>
+
+            <div class="table-responsive">
+              <table class="data-table">
+                <thead>
+                  <tr>
+                    <th scope="col">Nomor &amp; Ormawa</th>
+                    <th scope="col">Jenis &amp; Perihal</th>
+                    <th scope="col">Tanggal</th>
+                    <th scope="col">Status</th>
+                    <th scope="col">Aksi</th>
+                  </tr>
+                </thead>
+                <tbody id="admin-recent-table-body"></tbody>
+              </table>
+            </div>
+
+            <div class="mobile-cards-list" id="admin-recent-mobile-list"></div>
+
+            <div class="empty-state empty-state--compact" id="admin-recent-empty" hidden>
+              <p>Belum ada pengajuan E-Surat yang tercatat.</p>
+            </div>
+          </section>
+
+          <!-- Right Column: Pending Review Queue, Follow-up, Shortcuts -->
+          <div class="dash-stack">
+            <section class="dash-card" aria-labelledby="pending-queue-title">
+              <div class="dash-card__head">
+                <h2 id="pending-queue-title">Antrean Peninjauan Prioritas</h2>
+                <span class="badge badge--demo" id="admin-pending-count">0 surat</span>
+              </div>
+              <div class="revision-list" id="admin-pending-list"></div>
+              <div class="empty-state empty-state--compact" id="admin-pending-empty" hidden>
+                <p>Tidak ada surat berstatus Terkirim atau Dalam Peninjauan saat ini.</p>
+              </div>
+            </section>
+
+            <section class="dash-card" aria-labelledby="followup-title">
+              <div class="dash-card__head">
+                <h2 id="followup-title">Menunggu Revisi Ormawa</h2>
+                <span class="badge badge--demo" id="admin-followup-count">0 surat</span>
+              </div>
+              <div class="revision-list" id="admin-followup-list"></div>
+              <div class="empty-state empty-state--compact" id="admin-followup-empty" hidden>
+                <p>Tidak ada surat yang sedang menunggu perbaikan dari Ormawa.</p>
+              </div>
+            </section>
+
+            <section class="dash-card" aria-labelledby="admin-shortcuts-title">
+              <div class="dash-card__head">
+                <h2 id="admin-shortcuts-title">Akses Cepat Administrasi</h2>
+              </div>
+              <div class="shortcuts-grid">
+                <a href="surat-masuk.html" class="shortcut-link">
+                  <span>Kelola Surat Masuk E-Surat</span>
+                  <span>&rarr;</span>
+                </a>
+                <a href="arsip-surat.html" class="shortcut-link">
+                  <span>Arsip &amp; Ekspor CSV Persuratan</span>
+                  <span>&rarr;</span>
+                </a>
+                <a href="akun-ormawa.html" class="shortcut-link">
+                  <span>Tambah / Aktivasi Akun Ormawa</span>
+                  <span>&rarr;</span>
+                </a>
+                <a href="berita.html" class="shortcut-link">
+                  <span>Terbitkan Berita Kegiatan BEM</span>
+                  <span>&rarr;</span>
+                </a>
+                <a href="template-ruangan.html" class="shortcut-link">
+                  <span>Perbarui Pedoman &amp; Template Ruangan</span>
+                  <span>&rarr;</span>
+                </a>
+              </div>
+            </section>
+          </div>
+        </div>
+      </main>
+    </div>
+  </div>
+
+  <div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
+
+  <script src="../js/demo-data.js"></script>
+  <script src="../js/ormawa-data.js"></script>
+  <script src="../js/pdf-tools.js"></script>
+  <script src="../js/navigation.js"></script>
+  <script src="../js/shared-data-service.js"></script>
+  <script src="../js/admin-service.js"></script>
+  <script src="../js/admin-layout.js"></script>
+  <script src="../js/admin-dashboard.js"></script>
+</body>
+
+</html>

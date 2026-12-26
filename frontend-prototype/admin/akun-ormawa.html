@@ -1,0 +1,226 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Manajemen Akun Ormawa — Admin BEM UNSAP</title>
+  <meta name="description" content="Tambah, ubah, dan aktif/nonaktifkan akun Pengurus Organisasi Mahasiswa (Ormawa) secara terpusat oleh Admin BEM UNSAP." />
+  <link rel="stylesheet" href="../styles.css" />
+  <link rel="stylesheet" href="../css/dashboard.css" />
+  <link rel="stylesheet" href="../css/ormawa.css" />
+  <link rel="stylesheet" href="../css/admin.css" />
+</head>
+<body class="dash-body" data-base-path="../">
+  <a class="skip-link" href="#dash-main-content">Langsung ke daftar akun Ormawa</a>
+
+  <div class="dash-shell" id="dash-shell">
+    <div class="dash-backdrop" id="dash-backdrop" aria-hidden="true"></div>
+
+    <!-- Sidebar Admin -->
+    <aside class="dash-sidebar" id="dash-sidebar" aria-label="Menu Admin BEM">
+      <a href="dashboard.html" class="dash-brand">
+        <img src="../assets/emblem-bem-unsap.svg" alt="Logo BEM UNSAP" width="38" height="38" class="dash-brand__logo" />
+        <span class="dash-brand__text">
+          <strong>Admin BEM</strong>
+          <small>BEM UNSAP</small>
+        </span>
+      </a>
+
+      <div class="dash-org-pill">
+        <span>Kabinet Aktif</span>
+        <strong data-cabinet-name>BEM UNSAP</strong>
+      </div>
+
+      <nav class="dash-nav">
+        <span class="dash-nav__section">Utama</span>
+        <a href="dashboard.html" class="dash-nav__link" data-dash-nav="dashboard">Dashboard</a>
+        <a href="surat-masuk.html" class="dash-nav__link" data-dash-nav="surat-masuk">Surat Masuk</a>
+        <a href="arsip-surat.html" class="dash-nav__link" data-dash-nav="arsip-surat">Arsip Persuratan</a>
+        <a href="akun-ormawa.html" class="dash-nav__link" data-dash-nav="akun-ormawa">Akun Ormawa</a>
+
+        <span class="dash-nav__section">Manajemen Konten</span>
+        <a href="profil-kabinet.html" class="dash-nav__link" data-dash-nav="profil-kabinet">Profil &amp; Kabinet</a>
+        <a href="berita.html" class="dash-nav__link" data-dash-nav="berita">Berita Kegiatan</a>
+        <a href="kalender-proker.html" class="dash-nav__link" data-dash-nav="kalender-proker">Kalender Proker</a>
+        <a href="template-ruangan.html" class="dash-nav__link" data-dash-nav="template-ruangan">Template Ruangan</a>
+
+        <span class="dash-nav__section">Pengaturan</span>
+        <a href="profil-akun.html" class="dash-nav__link" data-dash-nav="profil-akun">Profil Admin</a>
+        <a href="../index.html" class="dash-nav__link">Lihat Website</a>
+        <button type="button" class="dash-nav__link dash-nav__link--danger" data-admin-logout>
+          Keluar
+        </button>
+      </nav>
+
+      <div class="dash-sidebar__footer">
+        Panel Admin BEM · BEM UNSAP
+      </div>
+    </aside>
+
+    <!-- Main Area -->
+    <div class="dash-main">
+      <header class="dash-topbar">
+        <div class="dash-topbar__left">
+          <button
+            type="button"
+            class="dash-menu-btn"
+            id="dash-menu-btn"
+            aria-label="Buka atau tutup menu samping"
+            aria-expanded="true"
+            aria-controls="dash-sidebar"
+          >
+            &#9776;
+          </button>
+          <nav class="dash-breadcrumb" aria-label="Breadcrumb">
+            <ol>
+              <li><a href="dashboard.html">Dashboard Admin</a></li>
+              <li aria-current="page">Akun Ormawa</li>
+            </ol>
+          </nav>
+        </div>
+
+        <div class="dash-topbar__right">
+          <div class="dash-user-chip">
+            <strong data-admin-name>-</strong>
+            <small data-admin-email>-</small>
+          </div>
+          <button type="button" class="btn btn--ghost-dark btn--sm" data-admin-logout>Keluar</button>
+        </div>
+      </header>
+
+      <main class="dash-content" id="dash-main-content">
+        <div class="dash-page-head">
+          <div>
+            <span class="eyebrow eyebrow--dark">Kebijakan 1 Akun per Organisasi</span>
+            <h1>Manajemen Akun Pengurus Ormawa</h1>
+            <p>
+              Pendaftaran akun Organisasi Mahasiswa (Ormawa) dikelola terpusat oleh Admin BEM tanpa registrasi mandiri publik. Akun baru otomatis berperan <strong>Pengurus Ormawa</strong> dengan kata sandi uji awal <code>demo1234</code>.
+            </p>
+          </div>
+          <div class="dash-page-head__actions">
+            <button type="button" class="btn btn--navy" id="btn-open-create-akun">
+              + Tambah Akun Ormawa
+            </button>
+          </div>
+        </div>
+
+        <section class="dash-card" aria-label="Daftar dan filter akun Ormawa">
+          <div class="admin-filters-bar admin-filters-bar--3">
+            <div class="form-group">
+              <label for="akun-search">Cari Nama / Organisasi / Email</label>
+              <input type="search" id="akun-search" placeholder="Cari nama organisasi, pengurus, atau email..." />
+            </div>
+
+            <div class="form-group">
+              <label for="akun-status-filter">Status Akun</label>
+              <select id="akun-status-filter">
+                <option value="Semua">Semua Status</option>
+                <option value="Aktif">Aktif</option>
+                <option value="Nonaktif">Nonaktif</option>
+              </select>
+            </div>
+
+            <button type="button" class="btn btn--ghost-dark btn--sm" id="akun-reset-filter">Reset Filter</button>
+          </div>
+
+          <p class="results-count" id="akun-count" aria-live="polite" style="margin-bottom: 0.75rem;"></p>
+
+          <div class="table-responsive">
+            <table class="data-table">
+              <thead>
+                <tr>
+                  <th scope="col">Penanggung Jawab</th>
+                  <th scope="col">Asal Organisasi</th>
+                  <th scope="col">Email Login</th>
+                  <th scope="col">Peran</th>
+                  <th scope="col">Surat</th>
+                  <th scope="col">Status</th>
+                  <th scope="col">Aksi</th>
+                </tr>
+              </thead>
+              <tbody id="akun-table-body"></tbody>
+            </table>
+          </div>
+
+          <div class="mobile-cards-list" id="akun-mobile-list"></div>
+
+          <div class="empty-state" id="akun-empty" hidden>
+            <h3>Tidak Ada Akun Ormawa yang Sesuai</h3>
+            <p>Ubah kata kunci pencarian atau tambahkan akun Ormawa baru.</p>
+          </div>
+        </section>
+      </main>
+    </div>
+  </div>
+
+  <!-- Create/Edit Ormawa Account Modal -->
+  <div
+    class="modal"
+    id="akun-modal"
+    role="dialog"
+    aria-modal="true"
+    aria-labelledby="akun-modal-title"
+    hidden
+  >
+    <div class="modal__backdrop" data-close-akun-modal></div>
+    <div class="modal__dialog">
+      <div class="modal__header modal__header--compact">
+        <div>
+          <span class="eyebrow eyebrow--dark" id="akun-modal-badge">Akun Ormawa</span>
+          <h2 id="akun-modal-title">Tambah Akun Pengurus Ormawa</h2>
+        </div>
+        <button type="button" class="icon-btn" data-close-akun-modal aria-label="Tutup formulir akun">&times;</button>
+      </div>
+
+      <form id="akun-form" class="admin-form-grid" novalidate>
+        <input type="hidden" id="akun-id" value="" />
+
+        <div class="form-group">
+          <label for="akun-nama">Nama Lengkap Penanggung Jawab *</label>
+          <input type="text" id="akun-nama" required minlength="3" placeholder="Contoh: Raka Pratama" />
+        </div>
+
+        <div class="form-group">
+          <label for="akun-org">Nama Organisasi Resmi (Ormawa) *</label>
+          <input type="text" id="akun-org" required minlength="3" placeholder="Contoh: Ormawa Informatika" />
+          <small id="akun-org-hint" style="display: block; margin-top: 0.25rem; font-size: 0.77rem; color: var(--ink-500);">
+            Setiap organisasi hanya memiliki satu akun aktif. Organisasi dengan riwayat surat tidak dapat diganti namanya.
+          </small>
+        </div>
+
+        <div class="form-group">
+          <label for="akun-email">Email Akun Login *</label>
+          <input type="email" id="akun-email" required placeholder="Contoh: ormawa.ft@unsap.ac.id" />
+        </div>
+
+        <div class="form-group">
+          <label for="akun-role-display">Peran Pengguna (Terkunci)</label>
+          <input type="text" id="akun-role-display" class="readonly-field" value="Pengurus Ormawa" readonly />
+        </div>
+
+        <div class="admin-callout" id="akun-pass-notice">
+          <strong>Kata Sandi Awal Akun Uji:</strong> Akun baru dapat langsung diuji masuk melalui modal Login dengan email di atas dan sandi <code>demo1234</code> (sandi tidak pernah disimpan di <code>localStorage</code>).
+        </div>
+
+        <div class="form-feedback" id="akun-form-feedback" role="status" aria-live="polite" hidden></div>
+
+        <div class="modal__footer" style="margin-top: 0.25rem;">
+          <button type="button" class="btn btn--ghost-dark btn--sm" data-close-akun-modal>Batal</button>
+          <button type="submit" class="btn btn--navy btn--sm" id="akun-submit-btn">Simpan Akun Ormawa</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
+
+  <script src="../js/demo-data.js"></script>
+  <script src="../js/ormawa-data.js"></script>
+  <script src="../js/pdf-tools.js"></script>
+  <script src="../js/navigation.js"></script>
+  <script src="../js/shared-data-service.js"></script>
+  <script src="../js/admin-service.js"></script>
+  <script src="../js/admin-layout.js"></script>
+  <script src="../js/admin-akun.js"></script>
+</body>
+</html>

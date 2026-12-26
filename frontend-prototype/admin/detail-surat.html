@@ -1,0 +1,235 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Peninjauan &amp; Detail E-Surat — Admin BEM UNSAP</title>
+  <meta name="description" content="Halaman pemeriksaan PDF inline, timeline, permintaan revisi, dan persetujuan E-Surat oleh Admin BEM UNSAP." />
+  <link rel="stylesheet" href="../styles.css" />
+  <link rel="stylesheet" href="../css/dashboard.css" />
+  <link rel="stylesheet" href="../css/ormawa.css" />
+  <link rel="stylesheet" href="../css/admin.css" />
+</head>
+<body class="dash-body" data-base-path="../">
+  <a class="skip-link" href="#dash-main-content">Langsung ke peninjauan surat</a>
+
+  <div class="dash-shell" id="dash-shell">
+    <div class="dash-backdrop" id="dash-backdrop" aria-hidden="true"></div>
+
+    <!-- Sidebar Admin -->
+    <aside class="dash-sidebar" id="dash-sidebar" aria-label="Menu Admin BEM">
+      <a href="dashboard.html" class="dash-brand">
+        <img src="../assets/emblem-bem-unsap.svg" alt="Logo BEM UNSAP" width="38" height="38" class="dash-brand__logo" />
+        <span class="dash-brand__text">
+          <strong>Admin BEM</strong>
+          <small>BEM UNSAP</small>
+        </span>
+      </a>
+
+      <div class="dash-org-pill">
+        <span>Kabinet Aktif</span>
+        <strong data-cabinet-name>BEM UNSAP</strong>
+      </div>
+
+      <nav class="dash-nav">
+        <span class="dash-nav__section">Utama</span>
+        <a href="dashboard.html" class="dash-nav__link" data-dash-nav="dashboard">Dashboard</a>
+        <a href="surat-masuk.html" class="dash-nav__link" data-dash-nav="surat-masuk">Surat Masuk</a>
+        <a href="arsip-surat.html" class="dash-nav__link" data-dash-nav="arsip-surat">Arsip Persuratan</a>
+        <a href="akun-ormawa.html" class="dash-nav__link" data-dash-nav="akun-ormawa">Akun Ormawa</a>
+
+        <span class="dash-nav__section">Manajemen Konten</span>
+        <a href="profil-kabinet.html" class="dash-nav__link" data-dash-nav="profil-kabinet">Profil &amp; Kabinet</a>
+        <a href="berita.html" class="dash-nav__link" data-dash-nav="berita">Berita Kegiatan</a>
+        <a href="kalender-proker.html" class="dash-nav__link" data-dash-nav="kalender-proker">Kalender Proker</a>
+        <a href="template-ruangan.html" class="dash-nav__link" data-dash-nav="template-ruangan">Template Ruangan</a>
+
+        <span class="dash-nav__section">Pengaturan</span>
+        <a href="profil-akun.html" class="dash-nav__link" data-dash-nav="profil-akun">Profil Admin</a>
+        <a href="../index.html" class="dash-nav__link">Lihat Website</a>
+        <button type="button" class="dash-nav__link dash-nav__link--danger" data-admin-logout>
+          Keluar
+        </button>
+      </nav>
+
+      <div class="dash-sidebar__footer">
+        Panel Admin BEM · BEM UNSAP
+      </div>
+    </aside>
+
+    <!-- Main Area -->
+    <div class="dash-main">
+      <header class="dash-topbar">
+        <div class="dash-topbar__left">
+          <button
+            type="button"
+            class="dash-menu-btn"
+            id="dash-menu-btn"
+            aria-label="Buka atau tutup menu samping"
+            aria-expanded="true"
+            aria-controls="dash-sidebar"
+          >
+            &#9776;
+          </button>
+          <nav class="dash-breadcrumb" aria-label="Breadcrumb">
+            <ol>
+              <li><a href="dashboard.html">Dashboard Admin</a></li>
+              <li><a href="surat-masuk.html">Surat Masuk</a></li>
+              <li aria-current="page" id="breadcrumb-surat">Detail Surat</li>
+            </ol>
+          </nav>
+        </div>
+
+        <div class="dash-topbar__right">
+          <div class="dash-user-chip">
+            <strong data-admin-name>-</strong>
+            <small data-admin-email>-</small>
+          </div>
+          <button type="button" class="btn btn--ghost-dark btn--sm" data-admin-logout>Keluar</button>
+        </div>
+      </header>
+
+      <main class="dash-content" id="dash-main-content">
+        <!-- Error State -->
+        <section class="dash-card" id="admin-detail-error" hidden>
+          <div class="empty-state">
+            <h2 id="admin-detail-error-title">Surat Tidak Ditemukan</h2>
+            <p id="admin-detail-error-msg">Data surat yang diminta tidak tersedia.</p>
+            <a href="surat-masuk.html" class="btn btn--navy btn--sm">Kembali ke Surat Masuk</a>
+          </div>
+        </section>
+
+        <!-- Detail Split Layout -->
+        <div id="admin-detail-wrap" hidden>
+          <div class="dash-page-head">
+            <div>
+              <span class="eyebrow eyebrow--dark" id="detail-jenis-eyebrow">E-Surat Ormawa</span>
+              <h1 id="detail-perihal-title">-</h1>
+              <p id="detail-subtitle">Pemeriksaan dokumen PDF inline, histori perubahan status, serta keputusan peninjauan Admin BEM.</p>
+            </div>
+            <div class="dash-page-head__actions">
+              <a href="surat-masuk.html" class="btn btn--ghost-dark btn--sm">&larr; Surat Masuk</a>
+              <a href="arsip-surat.html" class="btn btn--ghost-dark btn--sm">Arsip</a>
+            </div>
+          </div>
+
+          <!-- Workflow Status Bar -->
+          <section class="dash-card" style="margin-bottom: 1.25rem;" aria-labelledby="admin-tracking-title">
+            <div class="dash-card__head">
+              <div>
+                <h2 id="admin-tracking-title">Alur Status Persetujuan Surat</h2>
+                <small id="last-sync-time" style="color: var(--ink-500);">Disinkronkan secara berkala</small>
+              </div>
+              <div class="table-actions">
+                <span id="detail-current-badge"></span>
+                <button type="button" class="btn btn--ghost-dark btn--sm" id="btn-refresh-admin-detail">
+                  Segarkan Data
+                </button>
+              </div>
+            </div>
+
+            <div class="tracking-flow" id="tracking-flow" aria-label="Diagram status persetujuan E-Surat"></div>
+          </section>
+
+          <!-- Split Inline Review -->
+          <div class="admin-review-grid">
+            <!-- Left Column: PDF Preview & Version List -->
+            <div class="dash-stack">
+              <section class="dash-card" aria-labelledby="pdf-review-title">
+                <div class="dash-card__head">
+                  <div>
+                    <h2 id="pdf-review-title">Tampilan Dokumen PDF</h2>
+                    <small id="admin-preview-label" style="color: var(--ink-500);"></small>
+                  </div>
+                  <button type="button" class="btn btn--navy btn--sm" id="admin-btn-download-preview">
+                    Unduh Dokumen Ini
+                  </button>
+                </div>
+
+                <div class="version-tabs" id="admin-version-tabs" role="tablist" aria-label="Pilih versi dokumen PDF"></div>
+
+                <div class="pdf-preview-wrap" id="admin-pdf-wrap" hidden>
+                  <iframe id="admin-pdf-frame" class="admin-pdf-viewer" title="Tampilan Dokumen PDF Surat"></iframe>
+                </div>
+
+                <div class="admin-callout admin-callout--error" id="admin-doc-missing" style="margin-top: 0.9rem; margin-bottom: 0;" hidden>
+                  <strong>Berkas PDF Lokal Tidak Tersedia</strong>
+                  <p id="admin-doc-missing-text" style="margin: 0.35rem 0 0;"></p>
+                </div>
+              </section>
+
+              <section class="dash-card" aria-labelledby="version-history-title">
+                <div class="dash-card__head">
+                  <h2 id="version-history-title">Daftar Versi &amp; Salinan Dokumen</h2>
+                </div>
+                <div class="version-list" id="admin-version-list"></div>
+              </section>
+            </div>
+
+            <!-- Right Column: Admin Decision Panel, Letter Metadata, Timeline -->
+            <div class="dash-stack">
+              <section class="dash-card action-panel-card" aria-labelledby="action-panel-title">
+                <div class="dash-card__head">
+                  <h2 id="action-panel-title">Panel Keputusan Admin BEM</h2>
+                </div>
+                <div id="admin-action-panel"></div>
+                <div class="form-feedback" id="action-feedback" role="status" aria-live="polite" style="margin-top: 0.85rem;" hidden></div>
+              </section>
+
+              <section class="dash-card" aria-labelledby="info-surat-title">
+                <div class="dash-card__head">
+                  <h2 id="info-surat-title">Metadata Pengajuan</h2>
+                </div>
+                <dl class="info-kv-grid">
+                  <div class="info-kv">
+                    <dt>Nomor Surat</dt>
+                    <dd id="info-nomor">-</dd>
+                  </div>
+                  <div class="info-kv">
+                    <dt>Jenis Surat</dt>
+                    <dd id="info-jenis">-</dd>
+                  </div>
+                  <div class="info-kv">
+                    <dt>Organisasi Pengaju</dt>
+                    <dd id="info-ormawa">-</dd>
+                  </div>
+                  <div class="info-kv">
+                    <dt>Penanggung Jawab</dt>
+                    <dd id="info-pengaju">-</dd>
+                  </div>
+                  <div class="info-kv">
+                    <dt>Tanggal Pengajuan</dt>
+                    <dd id="info-tanggal">-</dd>
+                  </div>
+                  <div class="info-kv">
+                    <dt>Versi &amp; Status Terkini</dt>
+                    <dd id="info-status-text">-</dd>
+                  </div>
+                </dl>
+              </section>
+
+              <section class="dash-card" aria-labelledby="admin-timeline-title">
+                <div class="dash-card__head">
+                  <h2 id="admin-timeline-title">Riwayat Audit &amp; Timeline Status</h2>
+                </div>
+                <ol class="timeline" id="admin-detail-timeline"></ol>
+              </section>
+            </div>
+          </div>
+        </div>
+      </main>
+    </div>
+  </div>
+
+  <div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
+
+  <script src="../js/demo-data.js"></script>
+  <script src="../js/ormawa-data.js"></script>
+  <script src="../js/pdf-tools.js"></script>
+  <script src="../js/navigation.js"></script>
+  <script src="../js/shared-data-service.js"></script>
+  <script src="../js/admin-service.js"></script>
+  <script src="../js/admin-layout.js"></script>
+  <script src="../js/admin-surat.js"></script>
+</body>
+</html>

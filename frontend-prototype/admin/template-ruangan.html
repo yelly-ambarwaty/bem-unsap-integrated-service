@@ -1,0 +1,235 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Manajemen Template &amp; Pedoman Ruangan — Admin BEM UNSAP</title>
+  <meta name="description" content="Kelola ketentuan umum peminjaman ruangan per fakultas serta unggah template surat DOCX dan PDF untuk portal publik BEM UNSAP." />
+  <link rel="stylesheet" href="../styles.css" />
+  <link rel="stylesheet" href="../css/dashboard.css" />
+  <link rel="stylesheet" href="../css/ormawa.css" />
+  <link rel="stylesheet" href="../css/admin.css" />
+</head>
+<body class="dash-body" data-base-path="../">
+  <a class="skip-link" href="#dash-main-content">Langsung ke daftar template ruangan fakultas</a>
+
+  <div class="dash-shell" id="dash-shell">
+    <div class="dash-backdrop" id="dash-backdrop" aria-hidden="true"></div>
+
+    <!-- Sidebar Admin -->
+    <aside class="dash-sidebar" id="dash-sidebar" aria-label="Menu Admin BEM">
+      <a href="dashboard.html" class="dash-brand">
+        <img src="../assets/emblem-bem-unsap.svg" alt="Logo BEM UNSAP" width="38" height="38" class="dash-brand__logo" />
+        <span class="dash-brand__text">
+          <strong>Admin BEM</strong>
+          <small>BEM UNSAP</small>
+        </span>
+      </a>
+
+      <div class="dash-org-pill">
+        <span>Kabinet Aktif</span>
+        <strong data-cabinet-name>BEM UNSAP</strong>
+      </div>
+
+      <nav class="dash-nav">
+        <span class="dash-nav__section">Utama</span>
+        <a href="dashboard.html" class="dash-nav__link" data-dash-nav="dashboard">Dashboard</a>
+        <a href="surat-masuk.html" class="dash-nav__link" data-dash-nav="surat-masuk">Surat Masuk</a>
+        <a href="arsip-surat.html" class="dash-nav__link" data-dash-nav="arsip-surat">Arsip Persuratan</a>
+        <a href="akun-ormawa.html" class="dash-nav__link" data-dash-nav="akun-ormawa">Akun Ormawa</a>
+
+        <span class="dash-nav__section">Manajemen Konten</span>
+        <a href="profil-kabinet.html" class="dash-nav__link" data-dash-nav="profil-kabinet">Profil &amp; Kabinet</a>
+        <a href="berita.html" class="dash-nav__link" data-dash-nav="berita">Berita Kegiatan</a>
+        <a href="kalender-proker.html" class="dash-nav__link" data-dash-nav="kalender-proker">Kalender Proker</a>
+        <a href="template-ruangan.html" class="dash-nav__link" data-dash-nav="template-ruangan">Template Ruangan</a>
+
+        <span class="dash-nav__section">Pengaturan</span>
+        <a href="profil-akun.html" class="dash-nav__link" data-dash-nav="profil-akun">Profil Admin</a>
+        <a href="../index.html" class="dash-nav__link">Lihat Website</a>
+        <button type="button" class="dash-nav__link dash-nav__link--danger" data-admin-logout>
+          Keluar
+        </button>
+      </nav>
+
+      <div class="dash-sidebar__footer">
+        Panel Admin BEM · BEM UNSAP
+      </div>
+    </aside>
+
+    <!-- Main Area -->
+    <div class="dash-main">
+      <header class="dash-topbar">
+        <div class="dash-topbar__left">
+          <button
+            type="button"
+            class="dash-menu-btn"
+            id="dash-menu-btn"
+            aria-label="Buka atau tutup menu samping"
+            aria-expanded="true"
+            aria-controls="dash-sidebar"
+          >
+            &#9776;
+          </button>
+          <nav class="dash-breadcrumb" aria-label="Breadcrumb">
+            <ol>
+              <li><a href="dashboard.html">Dashboard Admin</a></li>
+              <li aria-current="page">Template Ruangan</li>
+            </ol>
+          </nav>
+        </div>
+
+        <div class="dash-topbar__right">
+          <div class="dash-user-chip">
+            <strong data-admin-name>-</strong>
+            <small data-admin-email>-</small>
+          </div>
+          <button type="button" class="btn btn--ghost-dark btn--sm" data-admin-logout>Keluar</button>
+        </div>
+      </header>
+
+      <main class="dash-content" id="dash-main-content">
+        <div class="dash-page-head">
+          <div>
+            <span class="eyebrow eyebrow--dark">Direktori Pedoman &amp; Template</span>
+            <h1>Manajemen Template &amp; Pedoman Ruangan Fakultas</h1>
+            <p>
+              Halaman ini hanya mengelola <strong>informasi ketentuan &amp; berkas template surat (.docx / .pdf)</strong> per fakultas tanpa fitur reservasi atau persetujuan ruangan online.
+            </p>
+          </div>
+          <div class="dash-page-head__actions">
+            <a href="../pages/template-ruangan.html" class="btn btn--ghost-dark btn--sm">Lihat Direktori Publik</a>
+            <button type="button" class="btn btn--navy" id="btn-add-template">+ Tambah Fakultas / Template</button>
+          </div>
+        </div>
+
+        <section class="dash-card" aria-label="Daftar template ruangan per fakultas">
+          <div class="admin-filters-bar admin-filters-bar--3">
+            <div class="form-group">
+              <label for="tpl-search">Cari Fakultas / Kode / Judul Template</label>
+              <input type="search" id="tpl-search" placeholder="Cari FTI, FEB, atau ketentuan fakultas..." />
+            </div>
+            <div class="form-group">
+              <label for="tpl-pub-filter">Status Publikasi</label>
+              <select id="tpl-pub-filter">
+                <option value="Semua">Semua</option>
+                <option value="Terbit">Terbit di Portal</option>
+                <option value="Draf">Tersembunyi (Draf)</option>
+              </select>
+            </div>
+            <button type="button" class="btn btn--ghost-dark btn--sm" id="tpl-reset-filter">Reset</button>
+          </div>
+
+          <p class="results-count" id="tpl-count" aria-live="polite" style="margin-bottom: 0.75rem;"></p>
+
+          <div class="table-responsive">
+            <table class="data-table">
+              <thead>
+                <tr>
+                  <th scope="col">Kode &amp; Fakultas</th>
+                  <th scope="col">Judul Template &amp; Berkas</th>
+                  <th scope="col">Pembaruan</th>
+                  <th scope="col">Publikasi</th>
+                  <th scope="col">Aksi</th>
+                </tr>
+              </thead>
+              <tbody id="template-table-body"></tbody>
+            </table>
+          </div>
+
+          <div class="mobile-cards-list" id="template-mobile-list"></div>
+          <div class="empty-state" id="template-empty" hidden>
+            <h3>Tidak Ada Data Fakultas yang Sesuai</h3>
+            <p>Tambahkan entri fakultas baru atau setel ulang filter.</p>
+          </div>
+        </section>
+      </main>
+    </div>
+  </div>
+
+  <!-- Modal Tambah/Sunting Template Ruangan -->
+  <div class="modal" id="template-modal" role="dialog" aria-modal="true" aria-labelledby="template-modal-title" hidden>
+    <div class="modal__backdrop" data-close-template-modal></div>
+    <div class="modal__dialog modal__dialog--wide">
+      <div class="modal__header modal__header--compact">
+        <div>
+          <span class="eyebrow eyebrow--dark">Informasi Ruangan Fakultas</span>
+          <h2 id="template-modal-title">Tambah / Sunting Template Fakultas</h2>
+        </div>
+        <button type="button" class="icon-btn" data-close-template-modal aria-label="Tutup formulir template">&times;</button>
+      </div>
+
+      <form id="template-form" class="admin-form-grid" novalidate>
+        <input type="hidden" id="tpl-id" value="" />
+        <div class="admin-form-row-2">
+          <div class="form-group">
+            <label for="tpl-kode">Kode Fakultas *</label>
+            <input type="text" id="tpl-kode" maxlength="10" required placeholder="Contoh: FH atau FTI" />
+          </div>
+          <div class="form-group">
+            <label for="tpl-nama">Nama Fakultas *</label>
+            <input type="text" id="tpl-nama" required placeholder="Contoh: Fakultas Teknologi Informasi (FTI)" />
+          </div>
+        </div>
+        <div class="form-group">
+          <label for="tpl-judul">Judul Format Surat *</label>
+          <input type="text" id="tpl-judul" required placeholder="Contoh: Surat Permohonan Izin Pemakaian Ruang Kuliah/Lab" />
+        </div>
+        <div class="form-group">
+          <label for="tpl-rules">Ketentuan Umum Fakultas (1 baris per poin) *</label>
+          <textarea id="tpl-rules" rows="4" required placeholder="Tulis setiap butir ketentuan administratif pada baris baru..."></textarea>
+        </div>
+        <div class="form-group">
+          <label for="tpl-ringkasan">Ringkasan Isi Format Surat (Opsional)</label>
+          <textarea id="tpl-ringkasan" rows="3" placeholder="Ringkasan struktur surat yang tampil saat pengguna menekan Lihat Format Surat..."></textarea>
+        </div>
+        <div class="form-group">
+          <label for="tpl-file">Unggah Berkas Template Pengganti / Baru (.docx atau .pdf, maks 10 MB)</label>
+          <input type="file" id="tpl-file" accept=".docx,.pdf,application/vnd.openxmlformats-officedocument.wordprocessingml.document,application/pdf" />
+          <small id="tpl-file-hint" style="display: block; margin-top: 0.25rem; font-size: 0.77rem; color: var(--ink-500);">
+            Untuk entri baru, minimal satu berkas valid (.docx OpenXML atau .pdf) wajib diunggah. Saat menyunting, kosongkan jika tetap memakai berkas yang ada.
+          </small>
+        </div>
+        <label class="admin-checkbox-line">
+          <input type="checkbox" id="tpl-published" checked />
+          Terbitkan pada Direktori Template Ruangan publik
+        </label>
+        <div class="form-feedback" id="feedback-template" role="status" aria-live="polite" hidden></div>
+        <div class="modal__footer">
+          <button type="button" class="btn btn--ghost-dark btn--sm" data-close-template-modal>Batal</button>
+          <button type="submit" class="btn btn--navy btn--sm" id="tpl-submit-btn">Simpan Template Fakultas</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Shared Detail Modal for Ringkasan Template Preview -->
+  <div class="modal" id="detail-modal" role="dialog" aria-modal="true" aria-labelledby="detail-modal-title" hidden>
+    <div class="modal__backdrop" data-close-modal="detail-modal"></div>
+    <div class="modal__dialog">
+      <div class="modal__header">
+        <div>
+          <span class="badge badge--demo" id="detail-modal-badge">Format Rujukan</span>
+          <h2 id="detail-modal-title">Ringkasan Template</h2>
+        </div>
+        <button type="button" class="icon-btn" data-close-modal="detail-modal" aria-label="Tutup dialog">&times;</button>
+      </div>
+      <div class="modal__body" id="detail-modal-body"></div>
+      <div class="modal__footer">
+        <button type="button" class="btn btn--navy btn--sm" data-close-modal="detail-modal">Tutup</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
+
+  <script src="../js/demo-data.js"></script>
+  <script src="../js/ormawa-data.js"></script>
+  <script src="../js/pdf-tools.js"></script>
+  <script src="../js/navigation.js"></script>
+  <script src="../js/shared-data-service.js"></script>
+  <script src="../js/admin-service.js"></script>
+  <script src="../js/admin-layout.js"></script>
+  <script src="../js/admin-template.js"></script>
+</body>
+</html>

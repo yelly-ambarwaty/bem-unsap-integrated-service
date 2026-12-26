@@ -1,0 +1,234 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Manajemen Berita &amp; Kegiatan — Admin BEM UNSAP</title>
+  <meta name="description" content="Tambah, sunting, terbitkan, atau tarik berita dan pengumuman BEM UNSAP dengan sinkronisasi langsung ke halaman publik." />
+  <link rel="stylesheet" href="../styles.css" />
+  <link rel="stylesheet" href="../css/dashboard.css" />
+  <link rel="stylesheet" href="../css/ormawa.css" />
+  <link rel="stylesheet" href="../css/admin.css" />
+</head>
+<body class="dash-body" data-base-path="../">
+  <a class="skip-link" href="#dash-main-content">Langsung ke daftar berita kegiatan</a>
+
+  <div class="dash-shell" id="dash-shell">
+    <div class="dash-backdrop" id="dash-backdrop" aria-hidden="true"></div>
+
+    <!-- Sidebar Admin -->
+    <aside class="dash-sidebar" id="dash-sidebar" aria-label="Menu Admin BEM">
+      <a href="dashboard.html" class="dash-brand">
+        <img src="../assets/emblem-bem-unsap.svg" alt="Logo BEM UNSAP" width="38" height="38" class="dash-brand__logo" />
+        <span class="dash-brand__text">
+          <strong>Admin BEM</strong>
+          <small>BEM UNSAP</small>
+        </span>
+      </a>
+
+      <div class="dash-org-pill">
+        <span>Kabinet Aktif</span>
+        <strong data-cabinet-name>BEM UNSAP</strong>
+      </div>
+
+      <nav class="dash-nav">
+        <span class="dash-nav__section">Utama</span>
+        <a href="dashboard.html" class="dash-nav__link" data-dash-nav="dashboard">Dashboard</a>
+        <a href="surat-masuk.html" class="dash-nav__link" data-dash-nav="surat-masuk">Surat Masuk</a>
+        <a href="arsip-surat.html" class="dash-nav__link" data-dash-nav="arsip-surat">Arsip Persuratan</a>
+        <a href="akun-ormawa.html" class="dash-nav__link" data-dash-nav="akun-ormawa">Akun Ormawa</a>
+
+        <span class="dash-nav__section">Manajemen Konten</span>
+        <a href="profil-kabinet.html" class="dash-nav__link" data-dash-nav="profil-kabinet">Profil &amp; Kabinet</a>
+        <a href="berita.html" class="dash-nav__link" data-dash-nav="berita">Berita Kegiatan</a>
+        <a href="kalender-proker.html" class="dash-nav__link" data-dash-nav="kalender-proker">Kalender Proker</a>
+        <a href="template-ruangan.html" class="dash-nav__link" data-dash-nav="template-ruangan">Template Ruangan</a>
+
+        <span class="dash-nav__section">Pengaturan</span>
+        <a href="profil-akun.html" class="dash-nav__link" data-dash-nav="profil-akun">Profil Admin</a>
+        <a href="../index.html" class="dash-nav__link">Lihat Website</a>
+        <button type="button" class="dash-nav__link dash-nav__link--danger" data-admin-logout>
+          Keluar
+        </button>
+      </nav>
+
+      <div class="dash-sidebar__footer">
+        Panel Admin BEM · BEM UNSAP
+      </div>
+    </aside>
+
+    <!-- Main Area -->
+    <div class="dash-main">
+      <header class="dash-topbar">
+        <div class="dash-topbar__left">
+          <button
+            type="button"
+            class="dash-menu-btn"
+            id="dash-menu-btn"
+            aria-label="Buka atau tutup menu samping"
+            aria-expanded="true"
+            aria-controls="dash-sidebar"
+          >
+            &#9776;
+          </button>
+          <nav class="dash-breadcrumb" aria-label="Breadcrumb">
+            <ol>
+              <li><a href="dashboard.html">Dashboard Admin</a></li>
+              <li aria-current="page">Berita Kegiatan</li>
+            </ol>
+          </nav>
+        </div>
+
+        <div class="dash-topbar__right">
+          <div class="dash-user-chip">
+            <strong data-admin-name>-</strong>
+            <small data-admin-email>-</small>
+          </div>
+          <button type="button" class="btn btn--ghost-dark btn--sm" data-admin-logout>Keluar</button>
+        </div>
+      </header>
+
+      <main class="dash-content" id="dash-main-content">
+        <div class="dash-page-head">
+          <div>
+            <span class="eyebrow eyebrow--dark">Publikasi Portal BEM</span>
+            <h1>Manajemen Berita &amp; Pengumuman</h1>
+            <p>
+              Artikel yang berstatus <strong>Terbit</strong> otomatis tampil di <a href="../index.html">Beranda</a> dan <a href="../pages/berita.html">Halaman Berita Publik</a>.
+            </p>
+          </div>
+          <div class="dash-page-head__actions">
+            <a href="../pages/berita.html" class="btn btn--ghost-dark btn--sm">Lihat Berita Publik</a>
+            <button type="button" class="btn btn--navy" id="btn-add-berita">+ Tambah Berita</button>
+          </div>
+        </div>
+
+        <section class="dash-card" aria-label="Filter dan daftar berita">
+          <div class="admin-filters-bar admin-filters-bar--4">
+            <div class="form-group">
+              <label for="brt-search">Cari Judul / Penulis</label>
+              <input type="search" id="brt-search" placeholder="Cari judul atau ringkasan berita..." />
+            </div>
+            <div class="form-group">
+              <label for="brt-category">Kategori</label>
+              <select id="brt-category">
+                <option value="Semua">Semua Kategori</option>
+                <option value="Administrasi">Administrasi</option>
+                <option value="Pengumuman">Pengumuman</option>
+                <option value="Kegiatan">Kegiatan</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label for="brt-pub-filter">Status Terbit</label>
+              <select id="brt-pub-filter">
+                <option value="Semua">Semua</option>
+                <option value="Terbit">Terbit</option>
+                <option value="Draf">Draf / Tersembunyi</option>
+              </select>
+            </div>
+            <button type="button" class="btn btn--ghost-dark btn--sm" id="brt-reset-filter">Reset</button>
+          </div>
+
+          <p class="results-count" id="brt-count" aria-live="polite" style="margin-bottom: 0.75rem;"></p>
+
+          <div class="table-responsive">
+            <table class="data-table">
+              <thead>
+                <tr>
+                  <th scope="col">Judul Berita</th>
+                  <th scope="col">Kategori</th>
+                  <th scope="col">Tgl Publikasi</th>
+                  <th scope="col">Status</th>
+                  <th scope="col">Aksi</th>
+                </tr>
+              </thead>
+              <tbody id="berita-table-body"></tbody>
+            </table>
+          </div>
+
+          <div class="mobile-cards-list" id="berita-mobile-list"></div>
+          <div class="empty-state" id="berita-empty" hidden>
+            <h3>Tidak Ada Berita yang Sesuai</h3>
+            <p>Ubah filter pencarian atau tambahkan artikel berita baru.</p>
+          </div>
+        </section>
+      </main>
+    </div>
+  </div>
+
+  <!-- Modal Tambah/Sunting Berita -->
+  <div class="modal" id="berita-modal" role="dialog" aria-modal="true" aria-labelledby="berita-modal-title" hidden>
+    <div class="modal__backdrop" data-close-berita-modal></div>
+    <div class="modal__dialog modal__dialog--wide">
+      <div class="modal__header modal__header--compact">
+        <div>
+          <span class="eyebrow eyebrow--dark">Publikasi Berita</span>
+          <h2 id="berita-modal-title">Tambah Berita / Pengumuman</h2>
+        </div>
+        <button type="button" class="icon-btn" data-close-berita-modal aria-label="Tutup formulir berita">&times;</button>
+      </div>
+      <form id="berita-form" class="admin-form-grid" novalidate>
+        <input type="hidden" id="brt-id" value="" />
+        <div class="form-group">
+          <label for="brt-judul">Judul Berita *</label>
+          <input type="text" id="brt-judul" required placeholder="Contoh: Jadwal Penyerahan Berkas Kegiatan Akhir Tahun" />
+        </div>
+        <div class="admin-form-row-2">
+          <div class="form-group">
+            <label for="brt-kategori">Kategori Berita *</label>
+            <select id="brt-kategori">
+              <option value="Administrasi">Administrasi</option>
+              <option value="Pengumuman">Pengumuman</option>
+              <option value="Kegiatan">Kegiatan</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label for="brt-tgl">Tanggal Publikasi *</label>
+            <input type="date" id="brt-tgl" required />
+          </div>
+        </div>
+        <div class="admin-form-row-2">
+          <div class="form-group">
+            <label for="brt-penulis">Penulis / Unit BEM *</label>
+            <input type="text" id="brt-penulis" required placeholder="Sekretariat BEM UNSAP" />
+          </div>
+          <div class="form-group" style="display: flex; flex-direction: column; justify-content: flex-end; gap: 0.45rem;">
+            <label class="admin-checkbox-line">
+              <input type="checkbox" id="brt-unggulan" />
+              Tandai sebagai berita unggulan
+            </label>
+            <label class="admin-checkbox-line">
+              <input type="checkbox" id="brt-published" checked />
+              Langsung terbitkan di portal publik
+            </label>
+          </div>
+        </div>
+        <div class="form-group">
+          <label for="brt-ringkasan">Ringkasan Singkat *</label>
+          <textarea id="brt-ringkasan" rows="2" required placeholder="Ringkasan 1-2 kalimat yang tampil pada kartu berita..."></textarea>
+        </div>
+        <div class="form-group">
+          <label for="brt-isi">Isi Artikel Lengkap *</label>
+          <textarea id="brt-isi" rows="5" required placeholder="Gunakan baris kosong antar paragraf untuk pemformatan artikel..."></textarea>
+        </div>
+        <div class="form-feedback" id="feedback-berita" role="status" aria-live="polite" hidden></div>
+        <div class="modal__footer">
+          <button type="button" class="btn btn--ghost-dark btn--sm" data-close-berita-modal>Batal</button>
+          <button type="submit" class="btn btn--navy btn--sm">Simpan Berita</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
+
+  <script src="../js/demo-data.js"></script>
+  <script src="../js/ormawa-data.js"></script>
+  <script src="../js/pdf-tools.js"></script>
+  <script src="../js/navigation.js"></script>
+  <script src="../js/shared-data-service.js"></script>
+  <script src="../js/admin-service.js"></script>
+  <script src="../js/admin-layout.js"></script>
+  <script src="../js/admin-konten.js"></script>
+</body>
+</html>

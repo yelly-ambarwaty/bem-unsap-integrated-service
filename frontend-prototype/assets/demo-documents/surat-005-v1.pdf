@@ -1,0 +1,54 @@
+%PDF-1.4
+1 0 obj
+<< /Type /Catalog /Pages 2 0 R >>
+endobj
+2 0 obj
+<< /Type /Pages /Kids [3 0 R] /Count 1 >>
+endobj
+3 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 595 842] /Resources << /Font << /F1 4 0 R >> >> /Contents 5 0 R >>
+endobj
+4 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica >>
+endobj
+5 0 obj
+<< /Length 922 >>
+stream
+BT
+/F1 11 Tf
+50 770 Td
+15 TL
+(DATA DEMONSTRASI - BUKAN SURAT RESMI) Tj
+T* (================================================================) Tj
+T* (Sistem Informasi Layanan Terpadu BEM UNSAP \(Pratinjau Frontend\)) Tj
+T* () Tj
+T* (Pengirim   : HIMA Sistem Informasi \(HIMASI\)) Tj
+T* (Nomor Surat: 003/HIMASI-FTI/XI/2026) Tj
+T* (Jenis Surat: Surat Pemberitahuan) Tj
+T* (Perihal    : Pemberitahuan Study Club Pemrograman Web) Tj
+T* (Dokumen    : Versi 1 \(Awal\)) Tj
+T* () Tj
+T* (Isi Ringkas Contoh Surat:) Tj
+T* (Dengan hormat, bersama dokumen contoh ini organisasi pengaju) Tj
+T* (menyampaikan permohonan/pemberitahuan resmi sesuai perihal di atas) Tj
+T* (kepada Badan Eksekutif Mahasiswa Universitas Sebelas April.) Tj
+T* () Tj
+T* (----------------------------------------------------------------) Tj
+T* (Dokumen contoh unggahan Ormawa untuk pengujian pratinjau PDF.) Tj
+T* (DATA DEMONSTRASI - BUKAN SURAT RESMI.) Tj
+ET
+endstream
+endobj
+xref
+0 6
+0000000000 65535 f 
+0000000009 00000 n 
+0000000058 00000 n 
+0000000115 00000 n 
+0000000241 00000 n 
+0000000311 00000 n 
+trailer
+<< /Size 6 /Root 1 0 R >>
+startxref
+1283
+%%EOF

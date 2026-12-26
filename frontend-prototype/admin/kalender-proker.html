@@ -1,0 +1,215 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Manajemen Kalender Proker — Admin BEM UNSAP</title>
+  <meta name="description" content="Kelola jadwal agenda program kerja BEM UNSAP untuk ditampilkan di kalender interaktif portal publik." />
+  <link rel="stylesheet" href="../styles.css" />
+  <link rel="stylesheet" href="../css/dashboard.css" />
+  <link rel="stylesheet" href="../css/ormawa.css" />
+  <link rel="stylesheet" href="../css/admin.css" />
+</head>
+<body class="dash-body" data-base-path="../">
+  <a class="skip-link" href="#dash-main-content">Langsung ke daftar agenda program kerja</a>
+
+  <div class="dash-shell" id="dash-shell">
+    <div class="dash-backdrop" id="dash-backdrop" aria-hidden="true"></div>
+
+    <!-- Sidebar Admin -->
+    <aside class="dash-sidebar" id="dash-sidebar" aria-label="Menu Admin BEM">
+      <a href="dashboard.html" class="dash-brand">
+        <img src="../assets/emblem-bem-unsap.svg" alt="Logo BEM UNSAP" width="38" height="38" class="dash-brand__logo" />
+        <span class="dash-brand__text">
+          <strong>Admin BEM</strong>
+          <small>BEM UNSAP</small>
+        </span>
+      </a>
+
+      <div class="dash-org-pill">
+        <span>Kabinet Aktif</span>
+        <strong data-cabinet-name>BEM UNSAP</strong>
+      </div>
+
+      <nav class="dash-nav">
+        <span class="dash-nav__section">Utama</span>
+        <a href="dashboard.html" class="dash-nav__link" data-dash-nav="dashboard">Dashboard</a>
+        <a href="surat-masuk.html" class="dash-nav__link" data-dash-nav="surat-masuk">Surat Masuk</a>
+        <a href="arsip-surat.html" class="dash-nav__link" data-dash-nav="arsip-surat">Arsip Persuratan</a>
+        <a href="akun-ormawa.html" class="dash-nav__link" data-dash-nav="akun-ormawa">Akun Ormawa</a>
+
+        <span class="dash-nav__section">Manajemen Konten</span>
+        <a href="profil-kabinet.html" class="dash-nav__link" data-dash-nav="profil-kabinet">Profil &amp; Kabinet</a>
+        <a href="berita.html" class="dash-nav__link" data-dash-nav="berita">Berita Kegiatan</a>
+        <a href="kalender-proker.html" class="dash-nav__link" data-dash-nav="kalender-proker">Kalender Proker</a>
+        <a href="template-ruangan.html" class="dash-nav__link" data-dash-nav="template-ruangan">Template Ruangan</a>
+
+        <span class="dash-nav__section">Pengaturan</span>
+        <a href="profil-akun.html" class="dash-nav__link" data-dash-nav="profil-akun">Profil Admin</a>
+        <a href="../index.html" class="dash-nav__link">Lihat Website</a>
+        <button type="button" class="dash-nav__link dash-nav__link--danger" data-admin-logout>
+          Keluar
+        </button>
+      </nav>
+
+      <div class="dash-sidebar__footer">
+        Panel Admin BEM · BEM UNSAP
+      </div>
+    </aside>
+
+    <!-- Main Area -->
+    <div class="dash-main">
+      <header class="dash-topbar">
+        <div class="dash-topbar__left">
+          <button
+            type="button"
+            class="dash-menu-btn"
+            id="dash-menu-btn"
+            aria-label="Buka atau tutup menu samping"
+            aria-expanded="true"
+            aria-controls="dash-sidebar"
+          >
+            &#9776;
+          </button>
+          <nav class="dash-breadcrumb" aria-label="Breadcrumb">
+            <ol>
+              <li><a href="dashboard.html">Dashboard Admin</a></li>
+              <li aria-current="page">Kalender Proker</li>
+            </ol>
+          </nav>
+        </div>
+
+        <div class="dash-topbar__right">
+          <div class="dash-user-chip">
+            <strong data-admin-name>-</strong>
+            <small data-admin-email>-</small>
+          </div>
+          <button type="button" class="btn btn--ghost-dark btn--sm" data-admin-logout>Keluar</button>
+        </div>
+      </header>
+
+      <main class="dash-content" id="dash-main-content">
+        <div class="dash-page-head">
+          <div>
+            <span class="eyebrow eyebrow--dark">Agenda Program Kerja</span>
+            <h1>Manajemen Kalender Proker BEM UNSAP</h1>
+            <p>
+              Agenda berstatus <strong>Terbit</strong> langsung muncul pada kisi kalender dan daftar agenda mendatang di <a href="../pages/kalender.html">Kalender Proker Publik</a>.
+            </p>
+          </div>
+          <div class="dash-page-head__actions">
+            <a href="../pages/kalender.html" class="btn btn--ghost-dark btn--sm">Lihat Kalender Publik</a>
+            <button type="button" class="btn btn--navy" id="btn-add-agenda">+ Tambah Agenda</button>
+          </div>
+        </div>
+
+        <section class="dash-card" aria-label="Filter dan daftar agenda program kerja">
+          <div class="admin-filters-bar admin-filters-bar--3">
+            <div class="form-group">
+              <label for="agd-search">Cari Judul / Lokasi / Penyelenggara</label>
+              <input type="search" id="agd-search" placeholder="Cari agenda program kerja..." />
+            </div>
+            <div class="form-group">
+              <label for="agd-pub-filter">Status Terbit</label>
+              <select id="agd-pub-filter">
+                <option value="Semua">Semua</option>
+                <option value="Terbit">Terbit</option>
+                <option value="Draf">Draf / Tersembunyi</option>
+              </select>
+            </div>
+            <button type="button" class="btn btn--ghost-dark btn--sm" id="agd-reset-filter">Reset</button>
+          </div>
+
+          <p class="results-count" id="agd-count" aria-live="polite" style="margin-bottom: 0.75rem;"></p>
+
+          <div class="table-responsive">
+            <table class="data-table">
+              <thead>
+                <tr>
+                  <th scope="col">Tanggal &amp; Waktu</th>
+                  <th scope="col">Nama Kegiatan</th>
+                  <th scope="col">Lokasi &amp; Penyelenggara</th>
+                  <th scope="col">Status</th>
+                  <th scope="col">Aksi</th>
+                </tr>
+              </thead>
+              <tbody id="agenda-table-body"></tbody>
+            </table>
+          </div>
+
+          <div class="mobile-cards-list" id="agenda-mobile-list"></div>
+          <div class="empty-state" id="agenda-empty" hidden>
+            <h3>Tidak Ada Agenda yang Sesuai</h3>
+            <p>Tambahkan jadwal program kerja baru atau setel ulang filter.</p>
+          </div>
+        </section>
+      </main>
+    </div>
+  </div>
+
+  <!-- Modal Tambah/Ubah Agenda -->
+  <div class="modal" id="agenda-modal" role="dialog" aria-modal="true" aria-labelledby="agenda-modal-title" hidden>
+    <div class="modal__backdrop" data-close-agenda-modal></div>
+    <div class="modal__dialog modal__dialog--wide">
+      <div class="modal__header modal__header--compact">
+        <div>
+          <span class="eyebrow eyebrow--dark">Agenda Program Kerja</span>
+          <h2 id="agenda-modal-title">Tambah Agenda Proker</h2>
+        </div>
+        <button type="button" class="icon-btn" data-close-agenda-modal aria-label="Tutup formulir agenda">&times;</button>
+      </div>
+      <form id="agenda-form" class="admin-form-grid" novalidate>
+        <input type="hidden" id="agd-id" value="" />
+        <div class="form-group">
+          <label for="agd-judul">Judul Agenda Kegiatan *</label>
+          <input type="text" id="agd-judul" required placeholder="Contoh: Rapat Koordinasi Ormawa Semester Genap" />
+        </div>
+        <div class="admin-form-row-2">
+          <div class="form-group">
+            <label for="agd-tanggal">Tanggal Pelaksanaan *</label>
+            <input type="date" id="agd-tanggal" required />
+          </div>
+          <div class="form-group">
+            <label for="agd-waktu">Jam Pelaksanaan *</label>
+            <input type="text" id="agd-waktu" required placeholder="Contoh: 09.00 – 12.00 WIB" />
+          </div>
+        </div>
+        <div class="admin-form-row-2">
+          <div class="form-group">
+            <label for="agd-lokasi">Lokasi Kegiatan *</label>
+            <input type="text" id="agd-lokasi" required placeholder="Contoh: Aula Kampus 1 UNSAP" />
+          </div>
+          <div class="form-group">
+            <label for="agd-penyelenggara">Penyelenggara / Kementerian *</label>
+            <input type="text" id="agd-penyelenggara" required placeholder="Contoh: Sekretariat BEM UNSAP" />
+          </div>
+        </div>
+        <div class="form-group">
+          <label for="agd-deskripsi">Deskripsi Agenda *</label>
+          <textarea id="agd-deskripsi" rows="3" required></textarea>
+        </div>
+        <label class="admin-checkbox-line">
+          <input type="checkbox" id="agd-published" checked />
+          Terbitkan agenda di kalender publik
+        </label>
+        <div class="form-feedback" id="feedback-agenda" role="status" aria-live="polite" hidden></div>
+        <div class="modal__footer">
+          <button type="button" class="btn btn--ghost-dark btn--sm" data-close-agenda-modal>Batal</button>
+          <button type="submit" class="btn btn--navy btn--sm">Simpan Agenda</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
+
+  <script src="../js/demo-data.js"></script>
+  <script src="../js/ormawa-data.js"></script>
+  <script src="../js/pdf-tools.js"></script>
+  <script src="../js/navigation.js"></script>
+  <script src="../js/shared-data-service.js"></script>
+  <script src="../js/admin-service.js"></script>
+  <script src="../js/admin-layout.js"></script>
+  <script src="../js/admin-konten.js"></script>
+</body>
+</html>

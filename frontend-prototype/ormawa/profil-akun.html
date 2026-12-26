@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Profil Akun Ormawa — Portal Ormawa BEM UNSAP</title>
+  <meta name="description" content="Informasi akun organisasi dan pembaruan nama penanggung jawab Pengurus Ormawa BEM UNSAP." />
+  <link rel="stylesheet" href="../styles.css" />
+  <link rel="stylesheet" href="../css/dashboard.css" />
+  <link rel="stylesheet" href="../css/ormawa.css" />
+</head>
+<body class="dash-body" data-base-path="../">
+  <a class="skip-link" href="#dash-main-content">Langsung ke profil akun</a>
+
+  <div class="dash-shell" id="dash-shell">
+    <div class="dash-backdrop" id="dash-backdrop" aria-hidden="true"></div>
+
+    <aside class="dash-sidebar" id="dash-sidebar" aria-label="Menu Pengurus Ormawa">
+      <a href="dashboard.html" class="dash-brand">
+        <img src="../assets/emblem-bem-unsap.svg" alt="Logo BEM UNSAP" width="38" height="38" class="dash-brand__logo" />
+        <span class="dash-brand__text">
+          <strong>Portal Ormawa</strong>
+          <small>BEM UNSAP</small>
+        </span>
+      </a>
+
+      <div class="dash-org-pill">
+        <span>Organisasi Aktif</span>
+        <strong data-org-name>-</strong>
+      </div>
+
+      <nav class="dash-nav">
+        <span class="dash-nav__section">Menu Utama</span>
+        <a href="dashboard.html" class="dash-nav__link" data-dash-nav="dashboard">Dashboard</a>
+        <a href="pengajuan-surat.html" class="dash-nav__link" data-dash-nav="pengajuan">Ajukan E-Surat</a>
+        <a href="riwayat-surat.html" class="dash-nav__link" data-dash-nav="riwayat">Riwayat Surat</a>
+        <a href="../pages/template-ruangan.html" class="dash-nav__link" data-dash-nav="template">Template Ruangan</a>
+        <a href="profil-akun.html" class="dash-nav__link" data-dash-nav="profil">Profil Akun</a>
+
+        <span class="dash-nav__section">Navigasi Portal</span>
+        <a href="../index.html" class="dash-nav__link">Kembali ke Beranda</a>
+        <button type="button" class="dash-nav__link dash-nav__link--danger" data-ormawa-logout>Keluar</button>
+      </nav>
+
+      <div class="dash-sidebar__footer">Portal Ormawa · BEM UNSAP</div>
+    </aside>
+
+    <div class="dash-main">
+      <header class="dash-topbar">
+        <div class="dash-topbar__left">
+          <button
+            type="button"
+            class="dash-menu-btn"
+            id="dash-menu-btn"
+            aria-label="Buka atau tutup menu samping"
+            aria-expanded="true"
+            aria-controls="dash-sidebar"
+          >
+            &#9776;
+          </button>
+          <nav class="dash-breadcrumb" aria-label="Breadcrumb">
+            <ol>
+              <li><a href="dashboard.html">Dashboard</a></li>
+              <li aria-current="page">Profil Akun</li>
+            </ol>
+          </nav>
+        </div>
+
+        <div class="dash-topbar__right">
+          <div class="dash-user-chip">
+            <strong data-user-name>-</strong>
+            <small data-user-email>-</small>
+          </div>
+          <button type="button" class="btn btn--ghost-dark btn--sm" data-ormawa-logout>Keluar</button>
+        </div>
+      </header>
+
+      <main class="dash-content" id="dash-main-content">
+        <div class="dash-page-head">
+          <div>
+            <span class="eyebrow eyebrow--dark" data-org-name>Organisasi Mahasiswa</span>
+            <h1>Profil Akun Ormawa</h1>
+            <p>
+              Kelola informasi nama penanggung jawab akun Anda. Identitas organisasi, peran, dan status akun dikelola terpusat oleh Admin BEM UNSAP.
+            </p>
+          </div>
+        </div>
+
+        <div class="profile-layout">
+          <section class="dash-card" aria-labelledby="profile-form-title">
+            <div class="dash-card__head">
+              <h2 id="profile-form-title">Identitas &amp; Pengaturan Profil</h2>
+            </div>
+
+            <form id="profil-akun-form" class="ormawa-form" novalidate>
+              <div class="form-group">
+                <label for="prof-nama">Nama Lengkap Penanggung Jawab (Dapat Diubah)</label>
+                <input type="text" id="prof-nama" name="nama_lengkap" minlength="3" required />
+              </div>
+
+              <div class="form-group">
+                <label for="prof-org">Asal Organisasi (Ormawa)</label>
+                <input type="text" id="prof-org" class="readonly-field" readonly />
+              </div>
+
+              <div class="form-group">
+                <label for="prof-email">Email Akun</label>
+                <input type="email" id="prof-email" class="readonly-field" readonly />
+              </div>
+
+              <div class="form-group">
+                <label for="prof-role">Peran Pengguna</label>
+                <input type="text" id="prof-role" class="readonly-field" readonly />
+              </div>
+
+              <div class="form-group">
+                <label for="prof-status">Status Akun</label>
+                <input type="text" id="prof-status" class="readonly-field" readonly />
+              </div>
+
+              <div class="form-feedback" id="profil-feedback" role="status" aria-live="polite" hidden></div>
+
+              <div class="faculty-actions">
+                <button type="submit" class="btn btn--navy">Simpan Perubahan Nama</button>
+              </div>
+            </form>
+          </section>
+
+          <div class="dash-stack">
+            <section class="dash-card" aria-labelledby="security-note-title">
+              <div class="dash-card__head">
+                <h2 id="security-note-title">Keamanan &amp; Perubahan Akses</h2>
+              </div>
+              <p style="margin: 0 0 0.75rem; font-size: 0.9rem; color: var(--ink-700);">
+                Pengguna tidak dapat mengubah peran, nama organisasi resmi, atau status aktif akun secara mandiri.
+              </p>
+              <div class="revision-item" style="background: var(--navy-50); border-color: var(--border-200);">
+                <strong>Pembaruan Kata Sandi Belum Tersedia</strong>
+                <p style="margin-bottom: 0;">
+                  Fitur penggantian kata sandi hanya akan aktif setelah sistem terhubung ke server autentikasi. Untuk perubahan data organisasi, email akun, atau akses kepengurusan baru, silakan hubungi Sekretariat / Admin BEM UNSAP.
+                </p>
+              </div>
+            </section>
+
+            <section class="dash-card" aria-labelledby="qa-reset-title">
+              <div class="dash-card__head">
+                <h2 id="qa-reset-title">Utilitas Lingkungan Uji</h2>
+              </div>
+              <p style="margin: 0 0 0.85rem; font-size: 0.86rem; color: var(--ink-700);">
+                Anda dapat mengembalikan data pengajuan, revisi, dan profil pengujian kembali ke kondisi awal tanpa memengaruhi penyimpanan situs lain.
+              </p>
+              <button type="button" class="btn btn--ghost-dark btn--sm" data-reset-demo>
+                Reset Data ke Kondisi Awal
+              </button>
+            </section>
+          </div>
+        </div>
+      </main>
+    </div>
+  </div>
+
+  <div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
+
+  <script src="../js/demo-data.js"></script>
+  <script src="../js/ormawa-data.js"></script>
+  <script src="../js/pdf-tools.js"></script>
+  <script src="../js/navigation.js"></script>
+  <script src="../js/shared-data-service.js"></script>
+  <script src="../js/ormawa-service.js"></script>
+  <script src="../js/ormawa-layout.js"></script>
+  <script src="../js/ormawa-profil.js"></script>
+</body>
+</html>

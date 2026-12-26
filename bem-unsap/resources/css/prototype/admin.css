@@ -1,0 +1,404 @@
+/* ==========================================================================
+   Admin BEM Dashboard Styles (Phase 3 — Institutional Navy/Gold/Neutral)
+   Extends ../styles.css, ../css/dashboard.css, and ../css/ormawa.css
+   ========================================================================== */
+
+/* 7-Card Admin Summary Grid */
+.admin-stats-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 0.9rem;
+  margin-bottom: 1.35rem;
+}
+
+.stat-card--accent-dark {
+  border-top-color: var(--navy-950);
+}
+
+.stat-card--teal {
+  border-top-color: #0f766e;
+}
+
+/* Status Pill for Accounts & Content Publish State */
+.state-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  padding: 0.22rem 0.62rem;
+  border-radius: 999px;
+  font-size: 0.75rem;
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+.state-pill--active {
+  background: var(--success-bg);
+  color: var(--success-ink);
+}
+
+.state-pill--active::before {
+  content: "●";
+  font-size: 0.7rem;
+}
+
+.state-pill--inactive {
+  background: var(--error-bg);
+  color: var(--error-ink);
+}
+
+.state-pill--inactive::before {
+  content: "✕";
+  font-size: 0.7rem;
+}
+
+.state-pill--draft {
+  background: var(--navy-100);
+  color: var(--ink-700);
+}
+
+.state-pill--draft::before {
+  content: "○";
+  font-size: 0.7rem;
+}
+
+/* Admin Filters Bars (Flexible Responsive Grid) */
+.admin-filters-bar {
+  display: grid;
+  grid-template-columns: 1.5fr repeat(4, minmax(0, 1fr)) auto;
+  gap: 0.65rem;
+  align-items: end;
+  margin-bottom: 1rem;
+}
+
+.admin-filters-bar--4 {
+  grid-template-columns: 1.5fr 1fr 1fr auto;
+}
+
+.admin-filters-bar--3 {
+  grid-template-columns: 1.5fr 1fr auto;
+}
+
+.admin-filters-bar .form-group {
+  margin-bottom: 0;
+}
+
+.admin-filters-bar .form-group input,
+.admin-filters-bar .form-group select {
+  width: 100%;
+  padding: 0.54rem 0.7rem;
+  border: 1px solid var(--border-200);
+  border-radius: var(--radius-sm);
+  background: var(--white);
+  color: var(--ink-900);
+  font: inherit;
+  font-size: 0.85rem;
+}
+
+.results-bar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 0.75rem;
+  flex-wrap: wrap;
+  margin-bottom: 0.75rem;
+}
+
+.results-count {
+  margin: 0;
+  font-size: 0.84rem;
+  color: var(--ink-500);
+  font-weight: 600;
+}
+
+/* Pagination Bar */
+.pagination-bar {
+  margin-top: 1rem;
+  padding-top: 0.85rem;
+  border-top: 1px solid var(--border-200);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 0.75rem;
+  flex-wrap: wrap;
+}
+
+.pagination-bar__info {
+  font-size: 0.82rem;
+  color: var(--ink-500);
+}
+
+.pagination-bar__controls {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.35rem;
+}
+
+.page-btn {
+  padding: 0.38rem 0.7rem;
+  border: 1px solid var(--border-200);
+  border-radius: var(--radius-sm);
+  background: var(--white);
+  color: var(--navy-900);
+  font: inherit;
+  font-size: 0.82rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.page-btn:hover:not(:disabled) {
+  border-color: var(--navy-700);
+  background: var(--navy-50);
+}
+
+.page-btn.is-current {
+  background: var(--navy-900);
+  color: var(--white);
+  border-color: var(--navy-900);
+}
+
+.page-btn:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
+/* Split Inline Review Layout (detail-surat.html) */
+.admin-review-grid {
+  display: grid;
+  grid-template-columns: 1.12fr 0.88fr;
+  gap: 1.25rem;
+  align-items: start;
+}
+
+.admin-pdf-viewer {
+  width: 100%;
+  height: 540px;
+  border: 0;
+  display: block;
+  background: var(--navy-50);
+}
+
+.version-tabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.45rem;
+  margin-bottom: 0.85rem;
+}
+
+.version-tab {
+  padding: 0.4rem 0.75rem;
+  border: 1px solid var(--border-200);
+  border-radius: var(--radius-sm);
+  background: var(--navy-50);
+  color: var(--ink-700);
+  font: inherit;
+  font-size: 0.8rem;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.version-tab.is-active {
+  background: var(--navy-900);
+  border-color: var(--navy-900);
+  color: var(--white);
+}
+
+.action-panel-card {
+  border-top: 4px solid var(--gold-500);
+}
+
+.action-step-box {
+  border: 1px solid var(--border-200);
+  border-radius: var(--radius-sm);
+  padding: 0.95rem 1rem;
+  background: var(--navy-50);
+  margin-bottom: 0.85rem;
+}
+
+.action-step-box:last-child {
+  margin-bottom: 0;
+}
+
+.action-step-box h3 {
+  margin: 0 0 0.35rem;
+  font-size: 0.94rem;
+  color: var(--navy-900);
+}
+
+.action-step-box p {
+  margin: 0 0 0.7rem;
+  font-size: 0.84rem;
+  color: var(--ink-700);
+}
+
+.action-step-box--warn {
+  background: var(--warn-bg);
+  border-color: rgba(217, 119, 6, 0.4);
+}
+
+.action-step-box--success {
+  background: var(--success-bg);
+  border-color: rgba(17, 98, 57, 0.35);
+}
+
+.btn--danger {
+  background: #b91c1c;
+  color: var(--white);
+  border: 1px solid #991b1b;
+}
+
+.btn--danger:hover:not(:disabled) {
+  background: #991b1b;
+}
+
+.btn--danger-outline {
+  background: var(--white);
+  color: var(--error-ink);
+  border: 1px solid #e7b5b5;
+}
+
+.btn--danger-outline:hover:not(:disabled) {
+  background: var(--error-bg);
+}
+
+/* Admin Forms & Sub-tabs */
+.admin-tabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin-bottom: 1.2rem;
+}
+
+.admin-tab-btn {
+  padding: 0.55rem 1rem;
+  border: 1px solid var(--border-200);
+  border-radius: var(--radius-sm);
+  background: var(--white);
+  color: var(--ink-700);
+  font: inherit;
+  font-size: 0.87rem;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.admin-tab-btn.is-active {
+  background: var(--navy-900);
+  border-color: var(--navy-900);
+  color: var(--white);
+}
+
+.admin-form-grid {
+  display: grid;
+  gap: 0.9rem;
+}
+
+.admin-form-row-2 {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.9rem;
+}
+
+.admin-form-grid .form-group {
+  margin-bottom: 0;
+}
+
+.admin-form-grid .form-group select,
+.admin-form-grid .form-group textarea,
+.admin-form-grid .form-group input[type="date"],
+.admin-form-grid .form-group input[type="number"],
+.admin-form-grid .form-group input[type="text"],
+.admin-form-grid .form-group input[type="email"] {
+  width: 100%;
+  padding: 0.58rem 0.78rem;
+  border: 1px solid var(--border-200);
+  border-radius: var(--radius-sm);
+  background: var(--white);
+  color: var(--ink-900);
+  font: inherit;
+  font-size: 0.89rem;
+}
+
+.admin-checkbox-line {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-size: 0.87rem;
+  font-weight: 600;
+  color: var(--ink-900);
+}
+
+/* Priority / Notice Callouts */
+.admin-callout {
+  border-left: 4px solid var(--gold-500);
+  background: var(--gold-100);
+  border-radius: var(--radius-sm);
+  padding: 0.85rem 1rem;
+  font-size: 0.85rem;
+  color: var(--ink-900);
+  margin-bottom: 1rem;
+}
+
+.admin-callout--info {
+  border-left-color: var(--info-ink);
+  background: var(--info-bg);
+}
+
+.admin-callout--error {
+  border-left-color: var(--error-ink);
+  background: var(--error-bg);
+}
+
+/* Confirmation Modal & CRUD Modal Additions */
+.modal__dialog--wide {
+  max-width: 720px;
+}
+
+.confirm-message {
+  margin: 0;
+  font-size: 0.93rem;
+  line-height: 1.55;
+  color: var(--ink-700);
+}
+
+/* Responsive Breakpoints */
+@media (max-width: 1200px) {
+  .admin-stats-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
+  .admin-filters-bar {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 1024px) {
+  .admin-review-grid,
+  .admin-form-row-2 {
+    grid-template-columns: 1fr;
+  }
+
+  .admin-pdf-viewer {
+    height: 400px;
+  }
+}
+
+@media (max-width: 768px) {
+  .admin-stats-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .admin-filters-bar,
+  .admin-filters-bar--4,
+  .admin-filters-bar--3 {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 480px) {
+  .admin-stats-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .admin-pdf-viewer {
+    height: 300px;
+  }
+}

@@ -1,0 +1,9 @@
+@import "tailwindcss";
+
+[x-cloak] {
+    display: none !important;
+}
+
+[hidden]:not([hidden="until-found"]) {
+    display: none !important;
+}

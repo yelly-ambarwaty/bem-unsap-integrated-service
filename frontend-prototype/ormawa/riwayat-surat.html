@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Riwayat Surat Ormawa — BEM UNSAP</title>
+  <meta name="description" content="Daftar riwayat pengajuan E-Surat milik Pengurus Organisasi Mahasiswa (Ormawa) BEM UNSAP." />
+  <link rel="stylesheet" href="../styles.css" />
+  <link rel="stylesheet" href="../css/dashboard.css" />
+  <link rel="stylesheet" href="../css/ormawa.css" />
+</head>
+<body class="dash-body" data-base-path="../">
+  <a class="skip-link" href="#dash-main-content">Langsung ke daftar riwayat surat</a>
+
+  <div class="dash-shell" id="dash-shell">
+    <div class="dash-backdrop" id="dash-backdrop" aria-hidden="true"></div>
+
+    <aside class="dash-sidebar" id="dash-sidebar" aria-label="Menu Pengurus Ormawa">
+      <a href="dashboard.html" class="dash-brand">
+        <img src="../assets/emblem-bem-unsap.svg" alt="Logo BEM UNSAP" width="38" height="38" class="dash-brand__logo" />
+        <span class="dash-brand__text">
+          <strong>Portal Ormawa</strong>
+          <small>BEM UNSAP</small>
+        </span>
+      </a>
+
+      <div class="dash-org-pill">
+        <span>Organisasi Aktif</span>
+        <strong data-org-name>-</strong>
+      </div>
+
+      <nav class="dash-nav">
+        <span class="dash-nav__section">Menu Utama</span>
+        <a href="dashboard.html" class="dash-nav__link" data-dash-nav="dashboard">Dashboard</a>
+        <a href="pengajuan-surat.html" class="dash-nav__link" data-dash-nav="pengajuan">Ajukan E-Surat</a>
+        <a href="riwayat-surat.html" class="dash-nav__link" data-dash-nav="riwayat">Riwayat Surat</a>
+        <a href="../pages/template-ruangan.html" class="dash-nav__link" data-dash-nav="template">Template Ruangan</a>
+        <a href="profil-akun.html" class="dash-nav__link" data-dash-nav="profil">Profil Akun</a>
+
+        <span class="dash-nav__section">Navigasi Portal</span>
+        <a href="../index.html" class="dash-nav__link">Kembali ke Beranda</a>
+        <button type="button" class="dash-nav__link dash-nav__link--danger" data-ormawa-logout>Keluar</button>
+      </nav>
+
+      <div class="dash-sidebar__footer">Portal Ormawa · BEM UNSAP</div>
+    </aside>
+
+    <div class="dash-main">
+      <header class="dash-topbar">
+        <div class="dash-topbar__left">
+          <button
+            type="button"
+            class="dash-menu-btn"
+            id="dash-menu-btn"
+            aria-label="Buka atau tutup menu samping"
+            aria-expanded="true"
+            aria-controls="dash-sidebar"
+          >
+            &#9776;
+          </button>
+          <nav class="dash-breadcrumb" aria-label="Breadcrumb">
+            <ol>
+              <li><a href="dashboard.html">Dashboard</a></li>
+              <li aria-current="page">Riwayat Surat</li>
+            </ol>
+          </nav>
+        </div>
+
+        <div class="dash-topbar__right">
+          <div class="dash-user-chip">
+            <strong data-user-name>-</strong>
+            <small data-user-email>-</small>
+          </div>
+          <button type="button" class="btn btn--ghost-dark btn--sm" data-ormawa-logout>Keluar</button>
+        </div>
+      </header>
+
+      <main class="dash-content" id="dash-main-content">
+        <div class="dash-page-head">
+          <div>
+            <span class="eyebrow eyebrow--dark" data-org-name>Organisasi Mahasiswa</span>
+            <h1>Riwayat E-Surat Organisasi</h1>
+            <p>
+              Menampilkan seluruh pengajuan E-Surat milik organisasi Anda beserta status peninjauan, versi dokumen, dan tindak lanjut yang tersedia.
+            </p>
+          </div>
+          <a href="pengajuan-surat.html" class="btn btn--navy">Ajukan E-Surat Baru</a>
+        </div>
+
+        <section class="dash-card" aria-label="Daftar dan filter riwayat surat">
+          <div class="filters-bar">
+            <div class="form-group">
+              <label for="hist-search">Cari Nomor / Perihal</label>
+              <input type="search" id="hist-search" placeholder="Cari nomor surat atau perihal..." />
+            </div>
+
+            <div class="form-group">
+              <label for="hist-category">Jenis Surat</label>
+              <select id="hist-category">
+                <option value="Semua">Semua Jenis</option>
+                <option value="Surat Undangan">Surat Undangan</option>
+                <option value="Surat Pemberitahuan">Surat Pemberitahuan</option>
+                <option value="Surat Peminjaman Barang/Inventaris BEM">Peminjaman Barang/Inventaris</option>
+              </select>
+            </div>
+
+            <div class="form-group">
+              <label for="hist-status">Status Terkini</label>
+              <select id="hist-status">
+                <option value="Semua">Semua Status</option>
+                <option value="Terkirim">Terkirim</option>
+                <option value="Dalam Peninjauan">Dalam Peninjauan</option>
+                <option value="Perlu Revisi">Perlu Revisi</option>
+                <option value="Disetujui">Disetujui</option>
+              </select>
+            </div>
+
+            <div class="form-group">
+              <label for="hist-period">Periode Bulan</label>
+              <select id="hist-period">
+                <option value="Semua">Semua Periode</option>
+                <option value="2026-12">Desember 2026</option>
+                <option value="2026-11">November 2026</option>
+              </select>
+            </div>
+
+            <div class="form-group">
+              <label for="hist-sort">Urutkan</label>
+              <select id="hist-sort">
+                <option value="desc">Terbaru</option>
+                <option value="asc">Terlama</option>
+              </select>
+            </div>
+
+            <button type="button" class="btn btn--ghost-dark btn--sm" id="hist-reset-btn">
+              Reset
+            </button>
+          </div>
+
+          <p class="results-count" id="hist-count" aria-live="polite"></p>
+
+          <div class="table-responsive">
+            <table class="data-table">
+              <thead>
+                <tr>
+                  <th scope="col">Nomor Surat</th>
+                  <th scope="col">Jenis Surat</th>
+                  <th scope="col">Perihal</th>
+                  <th scope="col">Tanggal Pengajuan</th>
+                  <th scope="col">Versi</th>
+                  <th scope="col">Status Terkini</th>
+                  <th scope="col">Aksi</th>
+                </tr>
+              </thead>
+              <tbody id="hist-table-body"></tbody>
+            </table>
+          </div>
+
+          <div class="mobile-cards-list" id="hist-mobile-list"></div>
+
+          <div class="empty-state" id="hist-empty" hidden>
+            <h3>Tidak Ada Surat yang Sesuai</h3>
+            <p>Ubah kata kunci pencarian atau setel ulang filter untuk melihat riwayat pengajuan organisasi Anda.</p>
+            <button type="button" class="btn btn--navy btn--sm" id="hist-empty-reset-btn">
+              Tampilkan Semua Surat
+            </button>
+          </div>
+        </section>
+      </main>
+    </div>
+  </div>
+
+  <div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
+
+  <script src="../js/demo-data.js"></script>
+  <script src="../js/ormawa-data.js"></script>
+  <script src="../js/pdf-tools.js"></script>
+  <script src="../js/navigation.js"></script>
+  <script src="../js/shared-data-service.js"></script>
+  <script src="../js/ormawa-service.js"></script>
+  <script src="../js/ormawa-layout.js"></script>
+  <script src="../js/ormawa-riwayat.js"></script>
+</body>
+</html>

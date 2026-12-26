@@ -1,0 +1,276 @@
+<!DOCTYPE html>
+<html lang="id">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Profil &amp; Kabinet — BEM UNSAP</title>
+  <meta name="description"
+    content="Profil kelembagaan, visi dan misi, struktur kabinet, serta kontak resmi Sekretariat BEM Universitas Sebelas April." />
+  <link rel="stylesheet" href="../styles.css" />
+</head>
+
+<body data-page="profil" data-base-path="../">
+  <a class="skip-link" href="#main-content">Langsung ke konten utama</a>
+
+  <div class="demo-bar" role="note" aria-label="Pemberitahuan lingkungan uji portal">
+    <div class="container demo-bar__inner">
+      <span class="demo-dot" aria-hidden="true"></span>
+      <p>
+        Portal BEM UNSAP — Lingkungan Uji Antarmuka. Konten kabinet, berita, agenda, dan template surat dapat diperbarui
+        melalui panel pengelola.
+      </p>
+    </div>
+  </div>
+
+  <header class="site-header" id="site-header">
+    <div class="container header__inner">
+      <a href="../index.html" class="brand" aria-label="Beranda BEM UNSAP">
+        <img src="../assets/emblem-bem-unsap.svg" alt="Logo BEM UNSAP" width="40" height="40" class="brand__logo" />
+        <span class="brand__text">
+          <strong>BEM UNSAP</strong>
+          <small>Universitas Sebelas April</small>
+        </span>
+      </a>
+
+      <button type="button" class="nav-toggle" id="nav-toggle" aria-expanded="false" aria-controls="primary-nav"
+        aria-label="Buka menu navigasi">
+        <span class="nav-toggle__bar"></span>
+        <span class="nav-toggle__bar"></span>
+        <span class="nav-toggle__bar"></span>
+      </button>
+
+      <nav class="primary-nav" id="primary-nav" aria-label="Navigasi utama">
+        <ul class="nav-list">
+          <li><a href="../index.html" class="nav-link" data-nav-key="beranda">Beranda</a></li>
+          <li><a href="profil.html" class="nav-link" data-nav-key="profil">Profil &amp; Kabinet</a></li>
+          <li><a href="berita.html" class="nav-link" data-nav-key="berita">Berita</a></li>
+          <li><a href="kalender.html" class="nav-link" data-nav-key="kalender">Kalender Proker</a></li>
+          <li><a href="layanan-esurat.html" class="nav-link" data-nav-key="esurat">Layanan E-Surat</a></li>
+          <li><a href="template-ruangan.html" class="nav-link" data-nav-key="template">Template Ruangan</a></li>
+        </ul>
+        <div class="nav-actions">
+          <button type="button" class="btn btn--gold btn--sm" data-open-login="portal">
+            Masuk Portal
+          </button>
+        </div>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main-content">
+    <section class="page-banner">
+      <div class="container">
+        <nav class="breadcrumb" aria-label="Breadcrumb">
+          <ol>
+            <li><a href="../index.html">Beranda</a></li>
+            <li aria-current="page">Profil &amp; Kabinet</li>
+          </ol>
+        </nav>
+        <div class="page-banner__head">
+          <div>
+            <span class="eyebrow">Profil Kelembagaan</span>
+            <h1>Profil &amp; Struktur Kabinet BEM UNSAP</h1>
+            <p id="profil-intro-text">
+              Mengenal peran, arah gerak, dan struktur kepengurusan Badan Eksekutif Mahasiswa Universitas Sebelas April.
+            </p>
+          </div>
+          <span class="badge badge--gold">Identitas Kabinet</span>
+        </div>
+      </div>
+    </section>
+
+    <div id="profil-page-root">
+      <!-- Cabinet Identity & Vision/Mission -->
+      <section class="section">
+        <div class="container">
+          <div class="cabinet-banner">
+            <div>
+              <span class="meta-label">Identitas Kabinet</span>
+              <h2 id="cabinet-name">Kepengurusan BEM UNSAP</h2>
+            </div>
+            <div>
+              <span class="meta-label">Periode Kepengurusan</span>
+              <strong id="cabinet-period">Periode Kepengurusan 2026 / 2027</strong>
+            </div>
+          </div>
+
+          <div class="vision-grid">
+            <article class="info-box info-box--navy">
+              <span class="badge badge--gold">Visi</span>
+              <h3 id="visi-title">Visi Organisasi</h3>
+              <p id="visi-text"></p>
+            </article>
+
+            <article class="info-box">
+              <span class="badge badge--navy">Misi</span>
+              <ol class="numbered-list" id="misi-list"></ol>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <!-- Organizational Structure Overview -->
+      <section class="section section--surface" aria-labelledby="struktur-title">
+        <div class="container">
+          <div class="section-head">
+            <span class="eyebrow eyebrow--dark">Tata Kelola Organisasi</span>
+            <h2 id="struktur-title">Struktur Organisasi &amp; Susunan Kabinet</h2>
+            <p>
+              Pengurus terbagi ke dalam pimpinan inti, kesekretariatan &amp; kebendaharaan, serta kementerian pelaksana
+              program kerja sesuai struktur organisasi berjalan.
+            </p>
+          </div>
+
+          <div class="structure-grid" id="org-structure-list"></div>
+
+          <h3 class="subsection-title">Daftar Pengurus &amp; Kementerian</h3>
+          <div class="cabinet-grid" id="profil-cabinet-grid"></div>
+        </div>
+      </section>
+
+      <!-- Official Contact Information -->
+      <section class="section" id="kontak-sekretariat" aria-labelledby="kontak-title">
+        <div class="container">
+          <div class="section-head">
+            <span class="eyebrow eyebrow--dark">Informasi Layanan</span>
+            <h2 id="kontak-title">Kontak Resmi Sekretariat BEM UNSAP</h2>
+          </div>
+
+          <div class="contact-grid">
+            <article class="info-box">
+              <h3>Alamat &amp; Jam Layanan</h3>
+              <dl class="contact-list">
+                <div>
+                  <dt>Lokasi Sekretariat</dt>
+                  <dd id="contact-address"></dd>
+                </div>
+                <div>
+                  <dt>Email Sekretariat</dt>
+                  <dd id="contact-email"></dd>
+                </div>
+                <div>
+                  <dt>Jam Pelayanan</dt>
+                  <dd id="contact-hours"></dd>
+                </div>
+              </dl>
+            </article>
+
+            <article class="info-box">
+              <h3>Koordinasi Akses Ormawa</h3>
+              <p id="contact-note"></p>
+              <div class="section-inline-action">
+                <a href="layanan-esurat.html" class="btn btn--navy btn--sm">Lihat Informasi Layanan E-Surat &rarr;</a>
+              </div>
+            </article>
+          </div>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer__grid">
+      <div>
+        <div class="brand brand--footer">
+          <img src="../assets/emblem-bem-unsap.svg" alt="Logo BEM UNSAP" width="36" height="36" class="brand__logo" />
+          <span class="brand__text">
+            <strong>BEM Universitas Sebelas April</strong>
+            <small>Sistem Informasi Layanan Terpadu</small>
+          </span>
+        </div>
+        <p class="footer__desc">
+          Portal informasi dan administrasi kemahasiswaan Universitas Sebelas April untuk mendukung keterbukaan program
+          kerja dan tertib persuratan organisasi mahasiswa.
+        </p>
+      </div>
+
+      <div>
+        <h4>Halaman Publik</h4>
+        <ul class="footer__links">
+          <li><a href="../index.html">Beranda</a></li>
+          <li><a href="profil.html">Profil &amp; Kabinet</a></li>
+          <li><a href="berita.html">Berita &amp; Kegiatan</a></li>
+          <li><a href="kalender.html">Kalender Proker</a></li>
+          <li><a href="layanan-esurat.html">Layanan E-Surat</a></li>
+          <li><a href="template-ruangan.html">Template Ruangan</a></li>
+        </ul>
+      </div>
+
+      <div>
+        <h4>Kontak Sekretariat</h4>
+        <ul class="footer__links">
+          <li>Sekretariat BEM UNSAP, Gedung PKM Kampus UNSAP</li>
+          <li>Email: <a href="#kontak-sekretariat">Diperbarui melalui panel Admin BEM</a></li>
+          <li>Jam Layanan: Mengikuti jadwal Sekretariat BEM</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="container footer__bottom">
+      <p>&copy; 2026 Badan Eksekutif Mahasiswa Universitas Sebelas April.</p>
+      <p>Portal Informasi, Layanan E-Surat Ormawa, dan Direktori Template Ruangan Fakultas.</p>
+    </div>
+  </footer>
+
+  <!-- Login Modal -->
+  <div class="modal" id="login-modal" role="dialog" aria-modal="true" aria-labelledby="login-modal-title" hidden>
+    <div class="modal__backdrop" data-close-modal="login-modal"></div>
+    <div class="modal__dialog modal__dialog--login">
+      <div class="modal__header modal__header--compact">
+        <div>
+          <span class="badge badge--gold">Akses Terbatas Ormawa &amp; Admin</span>
+          <h2 id="login-modal-title">Masuk Portal BEM UNSAP</h2>
+        </div>
+        <button type="button" class="icon-btn" data-close-modal="login-modal"
+          aria-label="Tutup dialog login">&times;</button>
+      </div>
+
+      <p class="login-context" id="login-context">
+        Khusus Pengurus Ormawa dan Admin BEM. Mahasiswa/Publik dapat mengakses informasi tanpa login.
+      </p>
+
+      <form id="login-form" class="login-form" novalidate>
+        <div class="form-group">
+          <label for="login-email">Email akun</label>
+          <input type="email" id="login-email" name="email" autocomplete="username" placeholder="nama@unsap.ac.id"
+            required />
+        </div>
+
+        <div class="form-group">
+          <label for="login-password">Kata sandi</label>
+          <div class="password-field">
+            <input type="password" id="login-password" name="password" autocomplete="current-password"
+              placeholder="Masukkan kata sandi" minlength="6" required />
+            <button type="button" class="btn-toggle-pass" id="toggle-password" aria-pressed="false"
+              aria-label="Tampilkan kata sandi">Lihat</button>
+          </div>
+        </div>
+
+        <div class="form-feedback" id="login-feedback" role="status" aria-live="polite" hidden></div>
+
+        <div class="login-actions">
+          <button type="submit" class="btn btn--navy btn--full">Masuk</button>
+          <button type="button" class="btn btn--ghost-dark btn--full" data-close-modal="login-modal">Tutup</button>
+        </div>
+
+        <p class="login-support">
+          Belum memiliki akun atau mengalami kendala masuk? Hubungi Sekretariat BEM UNSAP pada jam layanan.
+        </p>
+      </form>
+    </div>
+  </div>
+
+  <div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
+
+  <script src="../js/demo-data.js"></script>
+  <script src="../js/ormawa-data.js"></script>
+  <script src="../js/pdf-tools.js"></script>
+  <script src="../js/shared-data-service.js"></script>
+  <script src="../js/navigation.js"></script>
+  <script src="../js/ormawa-service.js"></script>
+  <script src="../js/auth-preview.js"></script>
+  <script src="../js/profil.js"></script>
+</body>
+
+</html>

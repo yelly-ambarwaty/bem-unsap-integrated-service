@@ -1,0 +1,267 @@
+<!DOCTYPE html>
+<html lang="id">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Kalender Program Kerja — BEM UNSAP</title>
+  <meta name="description"
+    content="Kalender bulanan interaktif dan daftar agenda program kerja Badan Eksekutif Mahasiswa Universitas Sebelas April." />
+  <link rel="stylesheet" href="../styles.css" />
+</head>
+
+<body data-page="kalender" data-base-path="../">
+  <a class="skip-link" href="#main-content">Langsung ke konten utama</a>
+
+  <div class="demo-bar" role="note" aria-label="Pemberitahuan lingkungan uji portal">
+    <div class="container demo-bar__inner">
+      <span class="demo-dot" aria-hidden="true"></span>
+      <p>
+        Portal BEM UNSAP — Lingkungan Uji Antarmuka. Konten kabinet, berita, agenda, dan template surat dapat diperbarui
+        melalui panel pengelola.
+      </p>
+    </div>
+  </div>
+
+  <header class="site-header" id="site-header">
+    <div class="container header__inner">
+      <a href="../index.html" class="brand" aria-label="Beranda BEM UNSAP">
+        <img src="../assets/emblem-bem-unsap.svg" alt="Logo BEM UNSAP" width="40" height="40" class="brand__logo" />
+        <span class="brand__text">
+          <strong>BEM UNSAP</strong>
+          <small>Universitas Sebelas April</small>
+        </span>
+      </a>
+
+      <button type="button" class="nav-toggle" id="nav-toggle" aria-expanded="false" aria-controls="primary-nav"
+        aria-label="Buka menu navigasi">
+        <span class="nav-toggle__bar"></span>
+        <span class="nav-toggle__bar"></span>
+        <span class="nav-toggle__bar"></span>
+      </button>
+
+      <nav class="primary-nav" id="primary-nav" aria-label="Navigasi utama">
+        <ul class="nav-list">
+          <li><a href="../index.html" class="nav-link" data-nav-key="beranda">Beranda</a></li>
+          <li><a href="profil.html" class="nav-link" data-nav-key="profil">Profil &amp; Kabinet</a></li>
+          <li><a href="berita.html" class="nav-link" data-nav-key="berita">Berita</a></li>
+          <li><a href="kalender.html" class="nav-link" data-nav-key="kalender">Kalender Proker</a></li>
+          <li><a href="layanan-esurat.html" class="nav-link" data-nav-key="esurat">Layanan E-Surat</a></li>
+          <li><a href="template-ruangan.html" class="nav-link" data-nav-key="template">Template Ruangan</a></li>
+        </ul>
+        <div class="nav-actions">
+          <button type="button" class="btn btn--gold btn--sm" data-open-login="portal">
+            Masuk Portal
+          </button>
+        </div>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main-content">
+    <section class="page-banner">
+      <div class="container">
+        <nav class="breadcrumb" aria-label="Breadcrumb">
+          <ol>
+            <li><a href="../index.html">Beranda</a></li>
+            <li aria-current="page">Kalender Program Kerja</li>
+          </ol>
+        </nav>
+        <div class="page-banner__head">
+          <div>
+            <span class="eyebrow">Agenda Organisasi</span>
+            <h1>Kalender Program Kerja BEM UNSAP</h1>
+            <p>
+              Pantau jadwal kegiatan dan agenda program kerja BEM UNSAP setiap bulan. Kalender ini khusus untuk agenda
+              kegiatan BEM, bukan kalender ketersediaan atau pemesanan ruangan.
+            </p>
+          </div>
+          <span class="badge badge--gold">Agenda Resmi</span>
+        </div>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="container">
+        <div class="calendar-layout">
+          <!-- Monthly Calendar Grid -->
+          <div class="calendar-card">
+            <div class="calendar-toolbar">
+              <h2 id="cal-month-label">Bulan Tahun</h2>
+              <div class="calendar-toolbar__btns">
+                <button type="button" class="btn btn--ghost-dark btn--sm" id="cal-prev" aria-label="Bulan sebelumnya">
+                  &larr; Sebelumnya
+                </button>
+                <button type="button" class="btn btn--navy btn--sm" id="cal-today">
+                  Hari Ini
+                </button>
+                <button type="button" class="btn btn--ghost-dark btn--sm" id="cal-next" aria-label="Bulan berikutnya">
+                  Berikutnya &rarr;
+                </button>
+              </div>
+            </div>
+
+            <div class="calendar-weekdays" aria-hidden="true">
+              <span>Sen</span>
+              <span>Sel</span>
+              <span>Rab</span>
+              <span>Kam</span>
+              <span>Jum</span>
+              <span>Sab</span>
+              <span>Min</span>
+            </div>
+
+            <div class="calendar-grid" id="calendar-grid" role="region" aria-label="Kalender bulanan program kerja">
+            </div>
+
+            <div class="calendar-legend" aria-label="Keterangan warna kalender">
+              <span><i class="legend-dot legend-dot--today" aria-hidden="true"></i> Hari ini</span>
+              <span><i class="legend-dot legend-dot--event" aria-hidden="true"></i> Tanggal memiliki agenda</span>
+              <span><i class="legend-dot legend-dot--selected" aria-hidden="true"></i> Tanggal dipilih</span>
+            </div>
+          </div>
+
+          <!-- Selected Date Panel -->
+          <aside class="selected-date-panel" id="selected-date-panel" aria-live="polite"></aside>
+        </div>
+      </div>
+    </section>
+
+    <!-- Upcoming Events List -->
+    <section class="section section--surface" aria-labelledby="upcoming-title">
+      <div class="container">
+        <div class="section-head">
+          <span class="eyebrow eyebrow--dark">Daftar Terjadwal</span>
+          <h2 id="upcoming-title">Seluruh Agenda Program Kerja Terdaftar</h2>
+          <p>Klik tombol Detail Agenda untuk melihat informasi lengkap waktu, lokasi, dan penyelenggara kegiatan.</p>
+        </div>
+
+        <div class="agenda-list" id="upcoming-agenda-list"></div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer__grid">
+      <div>
+        <div class="brand brand--footer">
+          <img src="../assets/emblem-bem-unsap.svg" alt="Logo BEM UNSAP" width="36" height="36" class="brand__logo" />
+          <span class="brand__text">
+            <strong>BEM Universitas Sebelas April</strong>
+            <small>Sistem Informasi Layanan Terpadu</small>
+          </span>
+        </div>
+        <p class="footer__desc">
+          Portal informasi dan administrasi kemahasiswaan Universitas Sebelas April untuk mendukung keterbukaan program
+          kerja dan tertib persuratan organisasi mahasiswa.
+        </p>
+      </div>
+
+      <div>
+        <h4>Halaman Publik</h4>
+        <ul class="footer__links">
+          <li><a href="../index.html">Beranda</a></li>
+          <li><a href="profil.html">Profil &amp; Kabinet</a></li>
+          <li><a href="berita.html">Berita &amp; Kegiatan</a></li>
+          <li><a href="kalender.html">Kalender Proker</a></li>
+          <li><a href="layanan-esurat.html">Layanan E-Surat</a></li>
+          <li><a href="template-ruangan.html">Template Ruangan</a></li>
+        </ul>
+      </div>
+
+      <div>
+        <h4>Kontak Sekretariat</h4>
+        <ul class="footer__links">
+          <li>Sekretariat BEM UNSAP, Gedung PKM Kampus UNSAP</li>
+          <li>Email: <a href="profil.html#kontak-sekretariat">Diperbarui melalui panel Admin BEM</a></li>
+          <li>Jam Layanan: Mengikuti jadwal Sekretariat BEM</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="container footer__bottom">
+      <p>&copy; 2026 Badan Eksekutif Mahasiswa Universitas Sebelas April.</p>
+      <p>Portal Informasi, Layanan E-Surat Ormawa, dan Direktori Template Ruangan Fakultas.</p>
+    </div>
+  </footer>
+
+  <!-- Detail Modal -->
+  <div class="modal" id="detail-modal" role="dialog" aria-modal="true" aria-labelledby="detail-modal-title" hidden>
+    <div class="modal__backdrop" data-close-modal="detail-modal"></div>
+    <div class="modal__dialog">
+      <div class="modal__header">
+        <div>
+          <span class="badge badge--navy" id="detail-modal-badge">Detail</span>
+          <h2 id="detail-modal-title">Judul</h2>
+        </div>
+        <button type="button" class="icon-btn" data-close-modal="detail-modal"
+          aria-label="Tutup dialog">&times;</button>
+      </div>
+      <div class="modal__body" id="detail-modal-body"></div>
+      <div class="modal__footer">
+        <button type="button" class="btn btn--navy" data-close-modal="detail-modal">Tutup</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Login Modal -->
+  <div class="modal" id="login-modal" role="dialog" aria-modal="true" aria-labelledby="login-modal-title" hidden>
+    <div class="modal__backdrop" data-close-modal="login-modal"></div>
+    <div class="modal__dialog modal__dialog--login">
+      <div class="modal__header modal__header--compact">
+        <div>
+          <span class="badge badge--gold">Akses Terbatas Ormawa &amp; Admin</span>
+          <h2 id="login-modal-title">Masuk Portal BEM UNSAP</h2>
+        </div>
+        <button type="button" class="icon-btn" data-close-modal="login-modal"
+          aria-label="Tutup dialog login">&times;</button>
+      </div>
+
+      <p class="login-context" id="login-context">
+        Khusus Pengurus Ormawa dan Admin BEM. Mahasiswa/Publik dapat mengakses informasi tanpa login.
+      </p>
+
+      <form id="login-form" class="login-form" novalidate>
+        <div class="form-group">
+          <label for="login-email">Email akun</label>
+          <input type="email" id="login-email" name="email" autocomplete="username" placeholder="nama@unsap.ac.id"
+            required />
+        </div>
+
+        <div class="form-group">
+          <label for="login-password">Kata sandi</label>
+          <div class="password-field">
+            <input type="password" id="login-password" name="password" autocomplete="current-password"
+              placeholder="Masukkan kata sandi" minlength="6" required />
+            <button type="button" class="btn-toggle-pass" id="toggle-password" aria-pressed="false"
+              aria-label="Tampilkan kata sandi">Lihat</button>
+          </div>
+        </div>
+
+        <div class="form-feedback" id="login-feedback" role="status" aria-live="polite" hidden></div>
+
+        <div class="login-actions">
+          <button type="submit" class="btn btn--navy btn--full">Masuk</button>
+          <button type="button" class="btn btn--ghost-dark btn--full" data-close-modal="login-modal">Tutup</button>
+        </div>
+
+        <p class="login-support">
+          Belum memiliki akun atau mengalami kendala masuk? Hubungi Sekretariat BEM UNSAP pada jam layanan.
+        </p>
+      </form>
+    </div>
+  </div>
+
+  <div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
+
+  <script src="../js/demo-data.js"></script>
+  <script src="../js/ormawa-data.js"></script>
+  <script src="../js/pdf-tools.js"></script>
+  <script src="../js/shared-data-service.js"></script>
+  <script src="../js/navigation.js"></script>
+  <script src="../js/ormawa-service.js"></script>
+  <script src="../js/auth-preview.js"></script>
+  <script src="../js/kalender.js"></script>
+</body>
+
+</html>

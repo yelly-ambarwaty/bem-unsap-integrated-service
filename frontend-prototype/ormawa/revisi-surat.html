@@ -1,0 +1,208 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Unggah Revisi Surat — Portal Ormawa BEM UNSAP</title>
+  <meta name="description" content="Halaman pengunggahan dokumen perbaikan E-Surat untuk Pengurus Ormawa BEM UNSAP." />
+  <link rel="stylesheet" href="../styles.css" />
+  <link rel="stylesheet" href="../css/dashboard.css" />
+  <link rel="stylesheet" href="../css/ormawa.css" />
+</head>
+<body class="dash-body" data-base-path="../">
+  <a class="skip-link" href="#dash-main-content">Langsung ke formulir revisi surat</a>
+
+  <div class="dash-shell" id="dash-shell">
+    <div class="dash-backdrop" id="dash-backdrop" aria-hidden="true"></div>
+
+    <aside class="dash-sidebar" id="dash-sidebar" aria-label="Menu Pengurus Ormawa">
+      <a href="dashboard.html" class="dash-brand">
+        <img src="../assets/emblem-bem-unsap.svg" alt="Logo BEM UNSAP" width="38" height="38" class="dash-brand__logo" />
+        <span class="dash-brand__text">
+          <strong>Portal Ormawa</strong>
+          <small>BEM UNSAP</small>
+        </span>
+      </a>
+
+      <div class="dash-org-pill">
+        <span>Organisasi Aktif</span>
+        <strong data-org-name>-</strong>
+      </div>
+
+      <nav class="dash-nav">
+        <span class="dash-nav__section">Menu Utama</span>
+        <a href="dashboard.html" class="dash-nav__link" data-dash-nav="dashboard">Dashboard</a>
+        <a href="pengajuan-surat.html" class="dash-nav__link" data-dash-nav="pengajuan">Ajukan E-Surat</a>
+        <a href="riwayat-surat.html" class="dash-nav__link" data-dash-nav="riwayat">Riwayat Surat</a>
+        <a href="../pages/template-ruangan.html" class="dash-nav__link" data-dash-nav="template">Template Ruangan</a>
+        <a href="profil-akun.html" class="dash-nav__link" data-dash-nav="profil">Profil Akun</a>
+
+        <span class="dash-nav__section">Navigasi Portal</span>
+        <a href="../index.html" class="dash-nav__link">Kembali ke Beranda</a>
+        <button type="button" class="dash-nav__link dash-nav__link--danger" data-ormawa-logout>Keluar</button>
+      </nav>
+
+      <div class="dash-sidebar__footer">Portal Ormawa · BEM UNSAP</div>
+    </aside>
+
+    <div class="dash-main">
+      <header class="dash-topbar">
+        <div class="dash-topbar__left">
+          <button
+            type="button"
+            class="dash-menu-btn"
+            id="dash-menu-btn"
+            aria-label="Buka atau tutup menu samping"
+            aria-expanded="true"
+            aria-controls="dash-sidebar"
+          >
+            &#9776;
+          </button>
+          <nav class="dash-breadcrumb" aria-label="Breadcrumb">
+            <ol>
+              <li><a href="dashboard.html">Dashboard</a></li>
+              <li><a href="riwayat-surat.html">Riwayat Surat</a></li>
+              <li aria-current="page">Unggah Revisi</li>
+            </ol>
+          </nav>
+        </div>
+
+        <div class="dash-topbar__right">
+          <div class="dash-user-chip">
+            <strong data-user-name>-</strong>
+            <small data-user-email>-</small>
+          </div>
+          <button type="button" class="btn btn--ghost-dark btn--sm" data-ormawa-logout>Keluar</button>
+        </div>
+      </header>
+
+      <main class="dash-content" id="dash-main-content">
+        <!-- Blocked / Not Found / Invalid Status Fallback -->
+        <section class="dash-card" id="rev-error-state" hidden>
+          <div class="empty-state">
+            <h1 id="rev-error-title">Revisi Tidak Dapat Dilakukan</h1>
+            <p id="rev-error-msg">Surat tidak ditemukan atau statusnya tidak dalam permintaan revisi.</p>
+            <div class="table-actions" style="justify-content: center;">
+              <a id="rev-back-detail" href="riwayat-surat.html" class="btn btn--navy btn--sm">Kembali</a>
+            </div>
+          </div>
+        </section>
+
+        <!-- Main Revision Form -->
+        <div id="rev-content-wrap" hidden>
+          <div class="dash-page-head">
+            <div>
+              <span class="eyebrow eyebrow--dark" data-org-name>Organisasi Mahasiswa</span>
+              <h1>Unggah Dokumen Revisi E-Surat</h1>
+              <p>
+                Perbarui berkas PDF sesuai catatan dari Admin BEM. Dokumen pengajuan awal dan riwayat versi sebelumnya tetap dipertahankan.
+              </p>
+            </div>
+            <a id="rev-header-back" href="riwayat-surat.html" class="btn btn--ghost-dark btn--sm">&larr; Kembali ke Detail</a>
+          </div>
+
+          <div class="ormawa-form-layout">
+            <!-- Left: Form -->
+            <section class="dash-card" aria-labelledby="rev-form-title">
+              <div class="dash-card__head">
+                <h2 id="rev-form-title">Unggah PDF Versi Perbaikan</h2>
+                <span class="badge badge--demo" id="rev-next-version-badge">Versi Berikutnya</span>
+              </div>
+
+              <div class="revision-item" style="margin-bottom: 1rem;">
+                <strong>Catatan Revisi Terbaru Admin BEM</strong>
+                <p id="rev-latest-note" style="margin-bottom: 0;">-</p>
+              </div>
+
+              <form id="revisi-form" class="ormawa-form" novalidate>
+                <div class="form-group">
+                  <label for="rev-pdf-input">Berkas PDF Perbaikan (Maksimal 10 MB)</label>
+                  <div class="dropzone" id="rev-dropzone">
+                    <strong>Seret berkas PDF perbaikan ke area ini</strong>
+                    <p>atau pilih berkas PDF terbaru dari perangkat Anda (.pdf, maksimal 10 MB)</p>
+                    <input type="file" id="rev-pdf-input" accept=".pdf,application/pdf" class="sr-only" />
+                    <button type="button" class="btn btn--ghost-dark btn--sm" id="rev-pick-pdf">
+                      Pilih Berkas PDF Revisi
+                    </button>
+                  </div>
+
+                  <div class="file-selected-box" id="rev-file-box" hidden>
+                    <div class="file-selected-box__meta">
+                      <strong id="rev-file-name">-</strong>
+                      <small id="rev-file-size">-</small>
+                    </div>
+                    <div class="table-actions">
+                      <button type="button" class="btn btn--ghost-dark btn--sm" id="rev-replace-pdf">Ganti</button>
+                      <button type="button" class="btn btn--ghost-dark btn--sm" id="rev-remove-pdf">Hapus</button>
+                    </div>
+                  </div>
+                </div>
+
+                <div class="form-feedback" id="revisi-feedback" role="status" aria-live="polite" hidden></div>
+
+                <div class="faculty-actions">
+                  <button type="submit" class="btn btn--navy" id="btn-submit-revisi">
+                    Kirim Dokumen Revisi
+                  </button>
+                  <a id="rev-cancel-btn" href="riwayat-surat.html" class="btn btn--ghost-dark">Batal</a>
+                </div>
+              </form>
+            </section>
+
+            <!-- Right: Original Info, Previous Versions & Preview -->
+            <div class="dash-stack">
+              <section class="dash-card" aria-labelledby="rev-orig-title">
+                <div class="dash-card__head">
+                  <h2 id="rev-orig-title">Ringkasan Surat Awal</h2>
+                </div>
+                <dl class="info-kv-grid">
+                  <div class="info-kv">
+                    <dt>Nomor Surat</dt>
+                    <dd id="rev-orig-nomor">-</dd>
+                  </div>
+                  <div class="info-kv">
+                    <dt>Jenis Surat</dt>
+                    <dd id="rev-orig-jenis">-</dd>
+                  </div>
+                  <div class="info-kv" style="grid-column: 1 / -1;">
+                    <dt>Perihal</dt>
+                    <dd id="rev-orig-perihal">-</dd>
+                  </div>
+                </dl>
+
+                <h3 class="subsection-title" style="margin-top: 1.15rem; margin-bottom: 0.65rem; font-size: 0.94rem;">
+                  Versi Dokumen Sebelumnya
+                </h3>
+                <div class="version-list" id="rev-prev-versions"></div>
+              </section>
+
+              <section class="dash-card" aria-labelledby="rev-preview-title">
+                <div class="dash-card__head">
+                  <h2 id="rev-preview-title">Tampilan PDF Revisi</h2>
+                </div>
+                <div id="rev-preview-empty" class="empty-state empty-state--compact">
+                  <p>Pilih berkas PDF perbaikan untuk memeriksa dokumen sebelum dikirim.</p>
+                </div>
+                <div class="pdf-preview-wrap" id="rev-preview-wrap" hidden>
+                  <iframe id="rev-preview-frame" class="pdf-embed" title="Tampilan berkas PDF revisi"></iframe>
+                </div>
+              </section>
+            </div>
+          </div>
+        </div>
+      </main>
+    </div>
+  </div>
+
+  <div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
+
+  <script src="../js/demo-data.js"></script>
+  <script src="../js/ormawa-data.js"></script>
+  <script src="../js/pdf-tools.js"></script>
+  <script src="../js/navigation.js"></script>
+  <script src="../js/shared-data-service.js"></script>
+  <script src="../js/ormawa-service.js"></script>
+  <script src="../js/ormawa-layout.js"></script>
+  <script src="../js/ormawa-revisi.js"></script>
+</body>
+</html>

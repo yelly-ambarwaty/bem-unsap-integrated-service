@@ -1,0 +1,210 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Ajukan E-Surat — Portal Ormawa BEM UNSAP</title>
+  <meta name="description" content="Formulir pengajuan E-Surat digital bagi Pengurus Organisasi Mahasiswa (Ormawa) BEM UNSAP." />
+  <link rel="stylesheet" href="../styles.css" />
+  <link rel="stylesheet" href="../css/dashboard.css" />
+  <link rel="stylesheet" href="../css/ormawa.css" />
+</head>
+<body class="dash-body" data-base-path="../">
+  <a class="skip-link" href="#dash-main-content">Langsung ke formulir pengajuan</a>
+
+  <div class="dash-shell" id="dash-shell">
+    <div class="dash-backdrop" id="dash-backdrop" aria-hidden="true"></div>
+
+    <aside class="dash-sidebar" id="dash-sidebar" aria-label="Menu Pengurus Ormawa">
+      <a href="dashboard.html" class="dash-brand">
+        <img src="../assets/emblem-bem-unsap.svg" alt="Logo BEM UNSAP" width="38" height="38" class="dash-brand__logo" />
+        <span class="dash-brand__text">
+          <strong>Portal Ormawa</strong>
+          <small>BEM UNSAP</small>
+        </span>
+      </a>
+
+      <div class="dash-org-pill">
+        <span>Organisasi Aktif</span>
+        <strong data-org-name>-</strong>
+      </div>
+
+      <nav class="dash-nav">
+        <span class="dash-nav__section">Menu Utama</span>
+        <a href="dashboard.html" class="dash-nav__link" data-dash-nav="dashboard">Dashboard</a>
+        <a href="pengajuan-surat.html" class="dash-nav__link" data-dash-nav="pengajuan">Ajukan E-Surat</a>
+        <a href="riwayat-surat.html" class="dash-nav__link" data-dash-nav="riwayat">Riwayat Surat</a>
+        <a href="../pages/template-ruangan.html" class="dash-nav__link" data-dash-nav="template">Template Ruangan</a>
+        <a href="profil-akun.html" class="dash-nav__link" data-dash-nav="profil">Profil Akun</a>
+
+        <span class="dash-nav__section">Navigasi Portal</span>
+        <a href="../index.html" class="dash-nav__link">Kembali ke Beranda</a>
+        <button type="button" class="dash-nav__link dash-nav__link--danger" data-ormawa-logout>Keluar</button>
+      </nav>
+
+      <div class="dash-sidebar__footer">Portal Ormawa · BEM UNSAP</div>
+    </aside>
+
+    <div class="dash-main">
+      <header class="dash-topbar">
+        <div class="dash-topbar__left">
+          <button
+            type="button"
+            class="dash-menu-btn"
+            id="dash-menu-btn"
+            aria-label="Buka atau tutup menu samping"
+            aria-expanded="true"
+            aria-controls="dash-sidebar"
+          >
+            &#9776;
+          </button>
+          <nav class="dash-breadcrumb" aria-label="Breadcrumb">
+            <ol>
+              <li><a href="dashboard.html">Dashboard</a></li>
+              <li aria-current="page">Ajukan E-Surat</li>
+            </ol>
+          </nav>
+        </div>
+
+        <div class="dash-topbar__right">
+          <div class="dash-user-chip">
+            <strong data-user-name>-</strong>
+            <small data-user-email>-</small>
+          </div>
+          <button type="button" class="btn btn--ghost-dark btn--sm" data-ormawa-logout>Keluar</button>
+        </div>
+      </header>
+
+      <main class="dash-content" id="dash-main-content">
+        <div class="dash-page-head">
+          <div>
+            <span class="eyebrow eyebrow--dark" data-org-name>Organisasi Mahasiswa</span>
+            <h1>Ajukan E-Surat Baru</h1>
+            <p>
+              Lengkapi nomor surat, kategori resmi, perihal, dan unggah dokumen surat berformat PDF (maksimal 10 MB).
+            </p>
+          </div>
+          <a href="riwayat-surat.html" class="btn btn--ghost-dark btn--sm">&larr; Riwayat Surat</a>
+        </div>
+
+        <div class="ormawa-form-layout">
+          <!-- Submission Form -->
+          <section class="dash-card" aria-labelledby="form-pengajuan-title">
+            <div class="dash-card__head">
+              <h2 id="form-pengajuan-title">Formulir Pengajuan Surat</h2>
+            </div>
+
+            <form id="pengajuan-form" class="ormawa-form" novalidate>
+              <div class="form-group">
+                <label for="org-pengaju">Organisasi Pengaju</label>
+                <input type="text" id="org-pengaju" class="readonly-field" readonly />
+              </div>
+
+              <div class="form-group">
+                <label for="nomor-surat">Nomor Surat</label>
+                <input
+                  type="text"
+                  id="nomor-surat"
+                  name="nomor_surat"
+                  placeholder="Contoh: 016/ORM-SI/XII/2026"
+                  required
+                />
+              </div>
+
+              <div class="form-group">
+                <label for="jenis-surat">Jenis Surat</label>
+                <select id="jenis-surat" name="jenis_surat" required>
+                  <option value="">-- Pilih Jenis Surat --</option>
+                  <option value="Surat Undangan">Surat Undangan</option>
+                  <option value="Surat Pemberitahuan">Surat Pemberitahuan</option>
+                  <option value="Surat Peminjaman Barang/Inventaris BEM">Surat Peminjaman Barang/Inventaris BEM</option>
+                </select>
+              </div>
+
+              <div class="form-group">
+                <label for="perihal-surat">Perihal Surat</label>
+                <textarea
+                  id="perihal-surat"
+                  name="perihal"
+                  rows="3"
+                  placeholder="Tuliskan perihal surat secara jelas dan ringkas"
+                  required
+                ></textarea>
+              </div>
+
+              <div class="form-group">
+                <label for="file-pdf-input">Dokumen Surat (PDF, Maksimal 10 MB)</label>
+                <div class="dropzone" id="pdf-dropzone">
+                  <strong>Seret berkas PDF ke area ini</strong>
+                  <p>atau pilih dokumen PDF dari perangkat Anda (.pdf, maksimal 10 MB)</p>
+                  <input type="file" id="file-pdf-input" accept=".pdf,application/pdf" class="sr-only" />
+                  <button type="button" class="btn btn--ghost-dark btn--sm" id="btn-pick-pdf">
+                    Pilih Berkas PDF
+                  </button>
+                </div>
+
+                <div class="file-selected-box" id="file-selected-box" hidden>
+                  <div class="file-selected-box__meta">
+                    <strong id="selected-file-name">-</strong>
+                    <small id="selected-file-size">-</small>
+                  </div>
+                  <div class="table-actions">
+                    <button type="button" class="btn btn--ghost-dark btn--sm" id="btn-replace-pdf">Ganti</button>
+                    <button type="button" class="btn btn--ghost-dark btn--sm" id="btn-remove-pdf">Hapus</button>
+                  </div>
+                </div>
+              </div>
+
+              <div class="form-feedback" id="pengajuan-feedback" role="status" aria-live="polite" hidden></div>
+
+              <div class="faculty-actions">
+                <button type="submit" class="btn btn--navy" id="btn-submit-surat">
+                  Kirim Pengajuan E-Surat
+                </button>
+                <a href="dashboard.html" class="btn btn--ghost-dark">Batal</a>
+              </div>
+            </form>
+          </section>
+
+          <!-- Guidelines & Local PDF Preview -->
+          <div class="dash-stack">
+            <section class="dash-card" aria-labelledby="preview-title">
+              <div class="dash-card__head">
+                <h2 id="preview-title">Tampilan Dokumen PDF</h2>
+              </div>
+              <div id="pdf-preview-empty" class="empty-state empty-state--compact">
+                <p>Tampilan PDF akan muncul di sini setelah Anda memilih berkas yang valid.</p>
+              </div>
+              <div class="pdf-preview-wrap" id="pdf-preview-wrap" hidden>
+                <iframe id="pdf-preview-frame" class="pdf-embed" title="Tampilan berkas PDF yang dipilih"></iframe>
+              </div>
+            </section>
+
+            <section class="dash-card" aria-labelledby="ketentuan-esurat-title">
+              <div class="dash-card__head">
+                <h2 id="ketentuan-esurat-title">Catatan Pengajuan</h2>
+              </div>
+              <ul class="check-list-clean">
+                <li>Pengajuan ini khusus untuk surat yang ditujukan kepada BEM UNSAP (Undangan, Pemberitahuan, atau Peminjaman Barang/Inventaris BEM).</li>
+                <li>Untuk peminjaman ruangan perkuliahan/aula fakultas, gunakan menu <a href="../pages/template-ruangan.html" class="card-link">Template Ruangan</a> dan ajukan langsung ke fakultas terkait.</li>
+                <li>Pemeriksaan tipe dan ukuran berkas pada halaman ini merupakan validasi awal di peramban. Keamanan berkas penuh ditangani oleh server pada tahap integrasi.</li>
+              </ul>
+            </section>
+          </div>
+        </div>
+      </main>
+    </div>
+  </div>
+
+  <div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
+
+  <script src="../js/demo-data.js"></script>
+  <script src="../js/ormawa-data.js"></script>
+  <script src="../js/pdf-tools.js"></script>
+  <script src="../js/navigation.js"></script>
+  <script src="../js/shared-data-service.js"></script>
+  <script src="../js/ormawa-service.js"></script>
+  <script src="../js/ormawa-layout.js"></script>
+  <script src="../js/ormawa-pengajuan.js"></script>
+</body>
+</html>

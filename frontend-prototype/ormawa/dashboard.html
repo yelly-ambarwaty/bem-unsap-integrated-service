@@ -1,0 +1,214 @@
+<!DOCTYPE html>
+<html lang="id">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Dashboard Pengurus Ormawa — BEM UNSAP</title>
+  <meta name="description"
+    content="Dashboard ringkasan layanan E-Surat untuk Pengurus Organisasi Mahasiswa (Ormawa) BEM UNSAP." />
+  <link rel="stylesheet" href="../styles.css" />
+  <link rel="stylesheet" href="../css/dashboard.css" />
+  <link rel="stylesheet" href="../css/ormawa.css" />
+</head>
+
+<body class="dash-body" data-base-path="../">
+  <a class="skip-link" href="#dash-main-content">Langsung ke konten dashboard</a>
+
+  <div class="dash-shell" id="dash-shell">
+    <div class="dash-backdrop" id="dash-backdrop" aria-hidden="true"></div>
+
+    <!-- Sidebar -->
+    <aside class="dash-sidebar" id="dash-sidebar" aria-label="Menu Pengurus Ormawa">
+      <a href="dashboard.html" class="dash-brand">
+        <img src="../assets/emblem-bem-unsap.svg" alt="Logo BEM UNSAP" width="38" height="38"
+          class="dash-brand__logo" />
+        <span class="dash-brand__text">
+          <strong>Portal Ormawa</strong>
+          <small>BEM UNSAP</small>
+        </span>
+      </a>
+
+      <div class="dash-org-pill">
+        <span>Organisasi Aktif</span>
+        <strong data-org-name>-</strong>
+      </div>
+
+      <nav class="dash-nav">
+        <span class="dash-nav__section">Menu Utama</span>
+        <a href="dashboard.html" class="dash-nav__link" data-dash-nav="dashboard">Dashboard</a>
+        <a href="pengajuan-surat.html" class="dash-nav__link" data-dash-nav="pengajuan">Ajukan E-Surat</a>
+        <a href="riwayat-surat.html" class="dash-nav__link" data-dash-nav="riwayat">Riwayat Surat</a>
+        <a href="../pages/template-ruangan.html" class="dash-nav__link" data-dash-nav="template">Template Ruangan</a>
+        <a href="profil-akun.html" class="dash-nav__link" data-dash-nav="profil">Profil Akun</a>
+
+        <span class="dash-nav__section">Navigasi Portal</span>
+        <a href="../index.html" class="dash-nav__link">Kembali ke Beranda</a>
+        <button type="button" class="dash-nav__link dash-nav__link--danger" data-ormawa-logout>
+          Keluar
+        </button>
+      </nav>
+
+      <div class="dash-sidebar__footer">
+        Portal Ormawa · BEM UNSAP
+      </div>
+    </aside>
+
+    <!-- Main Area -->
+    <div class="dash-main">
+      <header class="dash-topbar">
+        <div class="dash-topbar__left">
+          <button type="button" class="dash-menu-btn" id="dash-menu-btn" aria-label="Buka atau tutup menu samping"
+            aria-expanded="true" aria-controls="dash-sidebar">
+            &#9776;
+          </button>
+          <nav class="dash-breadcrumb" aria-label="Breadcrumb">
+            <ol>
+              <li><a href="../index.html">Beranda</a></li>
+              <li aria-current="page">Dashboard Ormawa</li>
+            </ol>
+          </nav>
+        </div>
+
+        <div class="dash-topbar__right">
+          <div class="dash-user-chip">
+            <strong data-user-name>-</strong>
+            <small data-user-email>-</small>
+          </div>
+          <button type="button" class="btn btn--ghost-dark btn--sm" data-ormawa-logout>Keluar</button>
+        </div>
+      </header>
+
+      <main class="dash-content" id="dash-main-content">
+        <div class="dash-demo-notice" role="note">
+          <span><strong>Sistem Terintegrasi:</strong> Seluruh statistik dan daftar surat bersumber dari data organisasi
+            Anda.</span>
+          <button type="button" class="demo-chip" data-reset-demo>Reset Data Awal</button>
+        </div>
+
+        <div class="dash-page-head">
+          <div>
+            <span class="eyebrow eyebrow--dark" data-org-name>Organisasi Mahasiswa</span>
+            <h1>Dashboard Pengurus Ormawa</h1>
+            <p>
+              Pantau ringkasan pengajuan E-Surat, tindak lanjuti surat yang memerlukan revisi, dan akses layanan
+              administrasi organisasi Anda.
+            </p>
+          </div>
+          <div class="dash-page-head__actions">
+            <a href="pengajuan-surat.html" class="btn btn--navy">Ajukan E-Surat</a>
+          </div>
+        </div>
+
+        <!-- Statistics Cards -->
+        <section aria-label="Statistik pengajuan surat">
+          <div class="stats-grid" id="dash-stats-grid">
+            <article class="stat-card">
+              <span class="stat-card__label">Total Surat</span>
+              <strong class="stat-card__value" id="stat-total">0</strong>
+              <span class="stat-card__sub">Semua pengajuan organisasi</span>
+            </article>
+            <article class="stat-card">
+              <span class="stat-card__label">Terkirim</span>
+              <strong class="stat-card__value" id="stat-terkirim">0</strong>
+              <span class="stat-card__sub">Menunggu peninjauan</span>
+            </article>
+            <article class="stat-card stat-card--info">
+              <span class="stat-card__label">Dalam Peninjauan</span>
+              <strong class="stat-card__value" id="stat-peninjauan">0</strong>
+              <span class="stat-card__sub">Sedang diperiksa BEM</span>
+            </article>
+            <article class="stat-card stat-card--warn">
+              <span class="stat-card__label">Perlu Revisi</span>
+              <strong class="stat-card__value" id="stat-revisi">0</strong>
+              <span class="stat-card__sub">Membutuhkan perbaikan</span>
+            </article>
+            <article class="stat-card stat-card--success">
+              <span class="stat-card__label">Disetujui</span>
+              <strong class="stat-card__value" id="stat-disetujui">0</strong>
+              <span class="stat-card__sub">Salinan siap diunduh</span>
+            </article>
+          </div>
+        </section>
+
+        <div class="dash-grid-2">
+          <!-- Recent Submissions -->
+          <section class="dash-card" aria-labelledby="recent-title">
+            <div class="dash-card__head">
+              <h2 id="recent-title">Pengajuan E-Surat Terbaru</h2>
+              <a href="riwayat-surat.html" class="btn btn--ghost-dark btn--sm">Lihat Semua &rarr;</a>
+            </div>
+
+            <div class="table-responsive">
+              <table class="data-table">
+                <thead>
+                  <tr>
+                    <th scope="col">Nomor Surat</th>
+                    <th scope="col">Jenis &amp; Perihal</th>
+                    <th scope="col">Tanggal</th>
+                    <th scope="col">Status</th>
+                    <th scope="col">Aksi</th>
+                  </tr>
+                </thead>
+                <tbody id="recent-table-body"></tbody>
+              </table>
+            </div>
+
+            <div class="mobile-cards-list" id="recent-mobile-list"></div>
+
+            <div class="empty-state empty-state--compact" id="recent-empty" hidden>
+              <p>Belum ada pengajuan E-Surat dari organisasi Anda.</p>
+            </div>
+          </section>
+
+          <!-- Right Column: Revision Attention & Quick Shortcuts -->
+          <div class="dash-stack">
+            <section class="dash-card" aria-labelledby="revision-panel-title">
+              <div class="dash-card__head">
+                <h2 id="revision-panel-title">Surat Perlu Revisi</h2>
+                <span class="badge badge--demo" id="revision-badge-count">0 surat</span>
+              </div>
+              <div class="revision-list" id="revision-attention-list"></div>
+              <div class="empty-state empty-state--compact" id="revision-empty" hidden>
+                <p>Tidak ada surat yang memerlukan revisi saat ini.</p>
+              </div>
+            </section>
+
+            <section class="dash-card" aria-labelledby="shortcuts-title">
+              <div class="dash-card__head">
+                <h2 id="shortcuts-title">Akses Cepat</h2>
+              </div>
+              <div class="shortcuts-grid">
+                <a href="pengajuan-surat.html" class="shortcut-link">
+                  <span>Ajukan E-Surat Baru</span>
+                  <span>&rarr;</span>
+                </a>
+                <a href="riwayat-surat.html" class="shortcut-link">
+                  <span>Riwayat &amp; Tracking Surat</span>
+                  <span>&rarr;</span>
+                </a>
+                <a href="../pages/template-ruangan.html" class="shortcut-link">
+                  <span>Direktori Template Ruangan Fakultas</span>
+                  <span>&rarr;</span>
+                </a>
+              </div>
+            </section>
+          </div>
+        </div>
+      </main>
+    </div>
+  </div>
+
+  <div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
+
+  <script src="../js/demo-data.js"></script>
+  <script src="../js/ormawa-data.js"></script>
+  <script src="../js/pdf-tools.js"></script>
+  <script src="../js/navigation.js"></script>
+  <script src="../js/shared-data-service.js"></script>
+  <script src="../js/ormawa-service.js"></script>
+  <script src="../js/ormawa-layout.js"></script>
+  <script src="../js/ormawa-dashboard.js"></script>
+</body>
+
+</html>
